@@ -267,3 +267,76 @@ add_action( 'parse_request', function () {
 		exit;
 	}
 }, 0 );
+
+/**
+ * Strukturovaná data akcí (The Events Calendar) pro Google:
+ * - zavření a mimořádné události (zavřené garáže apod.) nejsou akce → do dat se nedávají,
+ * - ostatním akcím doplníme místo (herna), pořadatele, obrázek a u Pohybovek cenu s odkazem na rezervaci.
+ */
+function skalicka_seo_place() {
+	$lines = array_values( array_filter( array_map( 'trim', explode( "\n", (string) skalicka_opt( 'address' ) ) ) ) );
+	$ulice = '';
+	$psc   = '';
+	$mesto = 'Příbram';
+	foreach ( $lines as $l ) {
+		if ( preg_match( '/^(.*?),\s*(\d{3}\s?\d{2})\s+(.+)$/u', $l, $m ) ) {
+			$ulice = $m[1];
+			$psc   = $m[2];
+			$mesto = $m[3];
+		}
+	}
+	return (object) array(
+		'@type'   => 'Place',
+		'name'    => get_bloginfo( 'name' ) . ( $lines ? ' – ' . $lines[0] : '' ),
+		'address' => (object) array(
+			'@type'           => 'PostalAddress',
+			'streetAddress'   => $ulice,
+			'postalCode'      => $psc,
+			'addressLocality' => $mesto,
+			'addressCountry'  => 'CZ',
+		),
+	);
+}
+
+add_filter( 'tribe_json_ld_event_data', function ( $data ) {
+	if ( ! is_array( $data ) ) {
+		return $data;
+	}
+	$img = function_exists( 'skalicka_seo_image' ) ? skalicka_seo_image() : array();
+	foreach ( $data as $post_id => $obj ) {
+		if ( ! is_object( $obj ) ) {
+			continue;
+		}
+		if ( has_term( array( SKALICKA_CAT_CLOSED, SKALICKA_CAT_MIMORADNE ), 'tribe_events_cat', $post_id ) ) {
+			unset( $data[ $post_id ] );
+			continue;
+		}
+		if ( empty( $obj->location ) ) {
+			$obj->location = skalicka_seo_place();
+		}
+		if ( empty( $obj->organizer ) ) {
+			$obj->organizer = (object) array(
+				'@type' => 'Organization',
+				'name'  => get_bloginfo( 'name' ),
+				'url'   => home_url( '/' ),
+			);
+		}
+		if ( empty( $obj->image ) && $img ) {
+			$obj->image = $img[0];
+		}
+		$obj->eventStatus         = 'https://schema.org/EventScheduled';
+		$obj->eventAttendanceMode = 'https://schema.org/OfflineEventAttendanceMode';
+		if ( empty( $obj->offers ) && has_term( SKALICKA_CAT_POHYBOVKY, 'tribe_events_cat', $post_id ) ) {
+			$obj->offers = (object) array(
+				'@type'         => 'Offer',
+				'price'         => '150',
+				'priceCurrency' => 'CZK',
+				'url'           => skalicka_link( 'pohybovky' ),
+				'availability'  => 'https://schema.org/InStock',
+				'validFrom'     => get_the_date( 'c', $post_id ),
+			);
+		}
+		$data[ $post_id ] = $obj;
+	}
+	return $data;
+}, 20 );
