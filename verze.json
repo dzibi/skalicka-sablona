@@ -1,5 +1,5 @@
 {
-  "version": "1.11.1",
-  "zip": "dist/skalicka-sablona-1.11.1.zip",
-  "notes": "Měření kliku na nákup členství i přes nový odkaz (Make) – statistika webu a Meta Pixel"
+  "version": "1.11.2",
+  "zip": "dist/skalicka-sablona-1.11.2.zip",
+  "notes": "Strukturovaná data akcí: bez zavření a mimořádných, místo, pořadatel, obrázek, cena Pohybovek"
 }
