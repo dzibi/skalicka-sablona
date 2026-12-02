@@ -149,7 +149,7 @@ function skalicka_sanitize( $in ) {
 			$num       = (float) str_replace( array( ' ', ',' ), array( '', '.' ), (string) $val );
 			$out[ $k ] = $num >= 0 ? (string) $num : $d[ $k ];
 		} elseif ( 'xmas_mode' === $k ) {
-			$out[ $k ] = in_array( $val, array( 'off', 'admin', 'on' ), true ) ? $val : 'admin';
+			$out[ $k ] = in_array( $val, array( 'off', 'admin', 'auto', 'on' ), true ) ? $val : 'admin';
 		} elseif ( 'xmas_poukazy' === $k ) {
 			$out[ $k ] = $val ? '1' : '';
 		} elseif ( 'address' === $k ) {
@@ -229,6 +229,7 @@ function skalicka_settings_page() {
 						<select id="sk-xmas_mode" name="skalicka_nastaveni[xmas_mode]">
 							<option value="off" <?php selected( $o['xmas_mode'], 'off' ); ?>>Vypnuto</option>
 							<option value="admin" <?php selected( $o['xmas_mode'], 'admin' ); ?>>Jen pro správce (náhled, veřejnost nic nevidí)</option>
+							<option value="auto" <?php selected( $o['xmas_mode'], 'auto' ); ?>>Automaticky veřejně od 2. 12. 2026 v 19:00 (do té doby jen správce)</option>
 							<option value="on" <?php selected( $o['xmas_mode'], 'on' ); ?>>Zapnuto pro všechny</option>
 						</select>
 					</td>

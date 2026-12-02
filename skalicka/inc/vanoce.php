@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const SKALICKA_XMAS_YEAR  = 2026;
 const SKALICKA_XMAS_UNTIL = '2027-01-06';
+const SKALICKA_XMAS_FROM  = '2026-12-02 19:00:00'; // režim „auto“: veřejně od tohoto času (Praha)
 
 /** off | preview (vidí jen správce) | on (vidí všichni) */
 function skalicka_xmas_mode() {
@@ -18,7 +19,7 @@ function skalicka_xmas_mode() {
 	if ( 'off' === $m || wp_date( 'Y-m-d' ) > SKALICKA_XMAS_UNTIL ) {
 		return 'off';
 	}
-	if ( 'on' === $m ) {
+	if ( 'on' === $m || ( 'auto' === $m && wp_date( 'Y-m-d H:i:s' ) >= SKALICKA_XMAS_FROM ) ) {
 		return 'on';
 	}
 	return current_user_can( 'manage_options' ) ? 'preview' : 'off';
