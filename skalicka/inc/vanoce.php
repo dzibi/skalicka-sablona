@@ -11,6 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const SKALICKA_XMAS_YEAR  = 2026;
 const SKALICKA_XMAS_UNTIL = '2027-01-06';
+const SKALICKA_XMAS_TEST_FROM  = '2026-12-02 10:30:00'; // jednorázové 12min veřejné okno pro zkoušku na mobilu
+const SKALICKA_XMAS_TEST_UNTIL = '2026-12-02 10:42:00';
 const SKALICKA_XMAS_FROM  = '2026-12-02 19:00:00'; // režim „auto“: veřejně od tohoto času (Praha)
 
 /** off | preview (vidí jen správce) | on (vidí všichni) */
@@ -19,7 +21,7 @@ function skalicka_xmas_mode() {
 	if ( 'off' === $m || wp_date( 'Y-m-d' ) > SKALICKA_XMAS_UNTIL ) {
 		return 'off';
 	}
-	if ( 'on' === $m || ( 'auto' === $m && wp_date( 'Y-m-d H:i:s' ) >= SKALICKA_XMAS_FROM ) ) {
+	if ( 'on' === $m || ( 'auto' === $m && ( wp_date( 'Y-m-d H:i:s' ) >= SKALICKA_XMAS_FROM || ( wp_date( 'Y-m-d H:i:s' ) >= SKALICKA_XMAS_TEST_FROM && wp_date( 'Y-m-d H:i:s' ) < SKALICKA_XMAS_TEST_UNTIL ) ) ) ) {
 		return 'on';
 	}
 	return current_user_can( 'manage_options' ) ? 'preview' : 'off';
