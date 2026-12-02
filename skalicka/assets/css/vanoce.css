@@ -1,0 +1,94 @@
+/* Vánoční motiv Skalička. Načítá se jen když je motiv zapnutý. Lehké: jen opacity a transform. */
+
+/* ---------- Lišta nahoře ---------- */
+.sk-xbar{background:var(--sk-choco);color:var(--sk-cream);font-size:14px;font-weight:700;line-height:1.3;position:relative;z-index:60}
+.sk-xbar .sk-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 10px;padding-block:8px;text-align:center}
+.sk-xbar-star{color:var(--sk-yellow)}
+.sk-xbar a{color:var(--sk-yellow);text-underline-offset:3px}
+.sk-xbar a:hover{color:#fff}
+.sk-xbar[hidden]{display:none}
+
+/* ---------- Světýlka přes horní okraj hlavičky ---------- */
+.sk-xlights{position:relative;z-index:55;height:0;pointer-events:none}
+.sk-xlights::before,.sk-xlights::after{content:"";position:absolute;left:0;right:0;top:0;height:30px;background-repeat:repeat-x;background-position:0 0}
+.sk-xlights::before{
+  background-image:
+    radial-gradient(circle at 11px 17px,#FECC06 0 6px,rgba(254,204,6,.45) 7px,transparent 13px),
+    radial-gradient(circle at 51px 17px,#E84F37 0 6px,rgba(232,79,55,.4) 7px,transparent 13px),
+    linear-gradient(var(--sk-choco),var(--sk-choco));
+  background-size:80px 30px,80px 30px,100% 2px;
+  background-repeat:repeat-x;
+  animation:sk-blink 2.4s ease-in-out infinite;
+}
+.sk-xlights::after{
+  background-image:
+    radial-gradient(circle at 31px 17px,#B2DCD9 0 6px,rgba(178,220,217,.55) 7px,transparent 13px),
+    radial-gradient(circle at 71px 17px,#fff 0 6px,rgba(255,255,255,.5) 7px,transparent 13px);
+  background-size:80px 30px;
+  animation:sk-blink 2.4s ease-in-out infinite;
+  animation-delay:-1.2s;
+}
+@keyframes sk-blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---------- Sníh ---------- */
+.sk-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+
+/* ---------- Adventní kalendář ---------- */
+.sk-advent{text-align:center}
+.sk-front>.wp-block-group.sk-advent{padding-bottom:96px}
+.sk-front>.wp-block-group.sk-advent h2::before{margin-inline:auto}
+.sk-advent-lead{max-width:640px;margin-inline:auto!important;font-weight:600;font-size:1.1rem}
+.sk-advent-greet{max-width:640px;margin:0 auto!important;padding:14px 20px;border-radius:20px;background:var(--sk-yellow);color:var(--sk-choco);font-weight:800;font-size:1.15rem}
+.sk-advent-greet[hidden]{display:none}
+.sk-advent-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px;margin-inline:auto!important}
+@media (min-width:700px){.sk-advent-grid{grid-template-columns:repeat(6,1fr);max-width:860px;gap:16px}}
+.sk-door{position:relative;aspect-ratio:1/1;border:3px solid var(--sk-choco);border-radius:22px;padding:0;cursor:pointer;color:var(--sk-choco);font-family:var(--sk-hand);box-shadow:0 5px 0 var(--sk-choco);transition:transform .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.sk-door--0{background:#FFF1B8}.sk-door--1{background:#fff}.sk-door--2{background:var(--sk-mint)}.sk-door--3{background:#F7E6E2}.sk-door--4{background:#FFD9CF}
+.sk-door-n{display:block;font-size:clamp(2.6rem,9vw,3.8rem);line-height:1;padding-top:2px}
+.sk-door-s{position:absolute;right:7px;bottom:6px;width:20px;height:20px;background-repeat:no-repeat;background-size:contain}
+/* zavřené: zámek */
+.sk-door.is-locked{opacity:.78}
+.sk-door.is-locked .sk-door-s{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233C3231' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}
+/* otevřitelné */
+.sk-door.is-open{box-shadow:0 5px 0 var(--sk-choco)}
+.sk-door.is-open:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--sk-choco)}
+.sk-door.is-open:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sk-choco)}
+.sk-door.is-open .sk-door-s{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FECC06' stroke='%233C3231' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E")}
+/* dnešní okénko: bliká jemným světlem */
+.sk-door.is-today{animation:sk-pulse 1.8s ease-in-out infinite}
+.sk-door.is-today::after{content:"DNES";position:absolute;left:0;right:0;bottom:5px;font:800 11px/1 var(--sk-text);letter-spacing:.8px;text-align:center}
+@keyframes sk-pulse{0%,100%{box-shadow:0 5px 0 var(--sk-choco),0 0 0 0 rgba(254,204,6,.0)}50%{box-shadow:0 5px 0 var(--sk-choco),0 0 0 8px rgba(254,204,6,.55)}}
+/* zamčené okénko zatřese */
+.sk-door.is-shake{animation:sk-shake .38s ease}
+@keyframes sk-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.sk-advent-note{min-height:1.6em;margin:0 auto!important;font-weight:800}
+.sk-advent-gift{display:inline-flex;align-items:center;gap:8px;margin:0 auto!important;background:#fff;border:3px solid var(--sk-choco);border-radius:999px;padding:8px 18px;font-weight:800}
+
+/* okno s obsahem okénka */
+.sk-door-dlg{border:3px solid var(--sk-choco);border-radius:28px;padding:30px 26px 26px;width:min(92vw,460px);max-width:none;background:var(--sk-cream);color:var(--sk-choco);text-align:center;box-shadow:0 10px 0 var(--sk-choco);overflow:visible}
+.sk-door-dlg::backdrop{background:rgba(60,50,49,.82)}
+.sk-door-dlg[open]{animation:sk-pop .32s cubic-bezier(.2,1.3,.4,1)}
+@keyframes sk-pop{from{opacity:0;transform:scale(.8) rotate(-2deg)}to{opacity:1;transform:none}}
+.sk-door-dlg form{margin:0}
+.sk-door-x{position:absolute;top:-16px;right:-8px;border:0;cursor:pointer;background:var(--sk-yellow);color:var(--sk-choco);border-radius:50%;width:46px;height:46px;font:700 28px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.sk-door-big{font-family:var(--sk-hand);font-size:5.2rem;line-height:.8;margin:0 0 6px;color:var(--sk-coral)}
+.sk-door-dlg h3{font-size:1.5rem;margin:0 0 .5em}
+.sk-door-dlg p{margin:0 0 1em;font-size:1.05rem}
+.sk-door-dlg .sk-btn[hidden]{display:none}
+
+/* konfety při otevření */
+.sk-konfety{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200}
+
+/* ovládání náhledu (jen správce) */
+.sk-xprev{position:fixed;left:10px;bottom:10px;z-index:300;background:var(--sk-choco);color:var(--sk-cream);border-radius:16px;padding:10px 12px;font:700 13px/1.35 var(--sk-text);box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:260px}
+.sk-xprev b{color:var(--sk-yellow)}
+.sk-xprev label{display:block;margin-top:6px}
+.sk-xprev select{margin-top:3px;width:100%;font:inherit;padding:4px;border-radius:8px}
+.sk-xprev button{margin-top:6px;border:0;border-radius:999px;background:var(--sk-yellow);color:var(--sk-choco);font:800 12px/1 var(--sk-text);padding:6px 10px;cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){
+  .sk-xlights::before,.sk-xlights::after{animation:none}
+  .sk-xlights::after{opacity:.5}
+  .sk-door,.sk-door.is-today,.sk-door.is-shake,.sk-door-dlg[open]{animation:none;transition:none}
+  .sk-door.is-today{box-shadow:0 5px 0 var(--sk-choco),0 0 0 6px var(--sk-yellow)}
+}

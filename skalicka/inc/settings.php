@@ -38,6 +38,9 @@ function skalicka_defaults() {
 		'kroky_denne'       => '14.5',
 		'kroky_km'          => '2',
 		'kroky_batolata'    => '15',
+		'xmas_mode'         => 'admin',
+		'xmas_banner'       => 'Vánoční otevírací doba: zavřeno 25.–27. 12. a 1. 1.',
+		'xmas_poukazy'      => '',
 	);
 }
 
@@ -145,6 +148,10 @@ function skalicka_sanitize( $in ) {
 		} elseif ( 0 === strpos( $k, 'kroky_' ) ) {
 			$num       = (float) str_replace( array( ' ', ',' ), array( '', '.' ), (string) $val );
 			$out[ $k ] = $num >= 0 ? (string) $num : $d[ $k ];
+		} elseif ( 'xmas_mode' === $k ) {
+			$out[ $k ] = in_array( $val, array( 'off', 'admin', 'on' ), true ) ? $val : 'admin';
+		} elseif ( 'xmas_poukazy' === $k ) {
+			$out[ $k ] = $val ? '1' : '';
 		} elseif ( 'address' === $k ) {
 			$out[ $k ] = sanitize_textarea_field( $val );
 		} elseif ( 'email' === $k || 'report_email' === $k ) {
@@ -212,6 +219,31 @@ function skalicka_settings_page() {
 						</td>
 					</tr>
 				<?php endforeach; ?>
+			</table>
+			<h2>Vánoční motiv</h2>
+			<p>Sníh, světýlka, lišta s otevírací dobou a adventní kalendář. Po 6. 1. 2027 se motiv sám vypne.</p>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><label for="sk-xmas_mode">Zobrazení</label></th>
+					<td>
+						<select id="sk-xmas_mode" name="skalicka_nastaveni[xmas_mode]">
+							<option value="off" <?php selected( $o['xmas_mode'], 'off' ); ?>>Vypnuto</option>
+							<option value="admin" <?php selected( $o['xmas_mode'], 'admin' ); ?>>Jen pro správce (náhled, veřejnost nic nevidí)</option>
+							<option value="on" <?php selected( $o['xmas_mode'], 'on' ); ?>>Zapnuto pro všechny</option>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="sk-xmas_banner">Text vánoční lišty</label></th>
+					<td>
+						<input id="sk-xmas_banner" type="text" class="large-text" name="skalicka_nastaveni[xmas_banner]" value="<?php echo esc_attr( $o['xmas_banner'] ); ?>">
+						<p class="description">Úzký pruh úplně nahoře. Prázdné pole = bez lišty. Sem doplníte i 24. 12., až se rozhodnete.</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">Dárkové poukazy</th>
+					<td><label><input type="checkbox" name="skalicka_nastaveni[xmas_poukazy]" value="1" <?php checked( $o['xmas_poukazy'], '1' ); ?>> Ukázat u adventního kalendáře větu „Dárkové poukazy jsou k dostání v herně.“</label></td>
+				</tr>
 			</table>
 			<h2>Počítadlo kilometrů</h2>
 			<p>Jednou za měsíc přepište první dvě pole. Vstupy = součet z Dotykačky (kategorie Vstup bez „Opakovaný vstup“) + návštěvy členů. Mezi aktualizacemi web přičítá odhad podle průměru za den, jen v otevírací době.</p>
