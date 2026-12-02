@@ -247,6 +247,7 @@ function skalicka_xmas_advent_html() {
 	?>
 	<div class="wp-block-group sk-bg-vanoce sk-advent" id="advent">
 		<?php echo skalicka_xmas_baubles(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		<span class="sk-advent-jez" aria-hidden="true"><?php echo skalicka_xmas_svg( 'jezisek' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 		<h2>Adventní kalendář</h2>
 		<p class="sk-advent-lead">Každý den jedno okénko: hádanka, nápad na hraní doma nebo informace z herny. Žádné slevy a žádné soutěže, jen drobná radost pro děti i rodiče.</p>
 		<p class="sk-advent-count" id="sk-advent-count" hidden></p>
@@ -270,6 +271,7 @@ function skalicka_xmas_advent_html() {
 		<?php endif; ?>
 		<div class="sk-advent-deco" aria-hidden="true">
 			<button type="button" class="sk-deco-snehulak" id="sk-snehulak" tabindex="-1"><?php echo skalicka_xmas_svg( 'snehulak' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+			<span class="sk-deco-jezisek"><?php echo skalicka_xmas_svg( 'jezisek' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 			<span class="sk-deco-pernicek"><?php echo skalicka_xmas_svg( 'pernicek' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 			<span class="sk-deco-stromek"><?php echo skalicka_xmas_svg( 'stromek' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 		</div>

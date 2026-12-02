@@ -156,3 +156,9 @@ body.sk-xmas{--xm-green:#1E6B46;--xm-green-d:#14452F;--xm-red:#C0301F;--xm-gold:
 @media (prefers-reduced-motion:reduce){.sk-flame{animation:none}}
 .sk-door:has(.sk-door-c) .sk-door-n{top:36%;width:44%;font-size:clamp(1.4rem,5vw,2rem)}
 .sk-door:has(.sk-door-c) .sk-door-c{width:58%;bottom:5%}
+
+/* Ježíšek v designu stránky */
+.sk-advent-jez{display:block;width:clamp(64px,13vw,96px);margin:0 auto -6px;animation:sk-float 3.2s ease-in-out infinite;pointer-events:none}
+.sk-front>.wp-block-group.sk-advent>.sk-advent-jez{margin:0 auto -6px;max-width:clamp(64px,13vw,96px)}
+.sk-deco-jezisek{position:absolute;left:24%;bottom:46px;width:clamp(44px,8vw,72px);animation:sk-float 3.6s ease-in-out infinite;animation-delay:-1.2s}
+@media (prefers-reduced-motion:reduce){.sk-advent-jez,.sk-deco-jezisek{animation:none!important}}
