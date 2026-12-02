@@ -1,5 +1,5 @@
 {
-  "version": "1.12.0",
-  "zip": "dist/skalicka-sablona-1.12.0.zip",
-  "notes": "Vánoční motiv (výchozí jen pro správce): lišta, světýlka, sníh, adventní kalendář"
+  "version": "1.12.1",
+  "zip": "dist/skalicka-sablona-1.12.1.zip",
+  "notes": "Vánoční motiv: oprava velikosti čísla v okénku"
 }
