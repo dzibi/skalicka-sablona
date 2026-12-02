@@ -71,7 +71,7 @@
 @keyframes sk-pop{from{opacity:0;transform:scale(.8) rotate(-2deg)}to{opacity:1;transform:none}}
 .sk-door-dlg form{margin:0}
 .sk-door-x{position:absolute;top:-16px;right:-8px;border:0;cursor:pointer;background:var(--sk-yellow);color:var(--sk-choco);border-radius:50%;width:46px;height:46px;font:700 28px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.sk-door-big{font-family:var(--sk-hand);font-size:5.2rem;line-height:.8;margin:0 0 6px;color:var(--sk-coral)}
+.sk-door-dlg .sk-door-big{font-family:var(--sk-hand);font-size:5.2rem;line-height:.8;margin:0 0 6px;color:var(--sk-coral)}
 .sk-door-dlg h3{font-size:1.5rem;margin:0 0 .5em}
 .sk-door-dlg p{margin:0 0 1em;font-size:1.05rem}
 .sk-door-dlg .sk-btn[hidden]{display:none}
