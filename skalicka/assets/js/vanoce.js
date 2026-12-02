@@ -1,4 +1,4 @@
-/* Skalička: vánoční motiv. Sníh na hlavní stránce, adventní kalendář podle data, náhled pro správce. */
+/* Skalička: vánoční motiv. Sníh s velkými vločkami, adventní kalendář podle data s otáčecími kartami, náhled pro správce. */
 (function () {
 	'use strict';
 
@@ -7,10 +7,11 @@
 
 	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	var year = cfg.year || 2026;
+	var allOpen = !!cfg.preview; // správce vidí v náhledu všechna okénka otevřená
 
 	function pad(n) { return (n < 10 ? '0' : '') + n; }
+	function $(id) { return document.getElementById(id); }
 
-	// Dnešní datum v Praze ve tvaru 2026-12-02.
 	function pragueToday() {
 		var p = {};
 		new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Prague', year: 'numeric', month: '2-digit', day: '2-digit' })
@@ -18,33 +19,38 @@
 		return p.year + '-' + p.month + '-' + p.day;
 	}
 
-	// Náhled správce: ?vanoce_den=15 (den v prosinci) nebo ?vanoce_den=2026-12-26.
+	var realToday = pragueToday();
 	var forced = null;
 	if (cfg.preview) {
 		var m = /[?&]vanoce_den=([0-9-]+)/.exec(location.search);
-		if (m) { forced = /^\d{1,2}$/.test(m[1]) ? year + '-12-' + pad(parseInt(m[1], 10)) : m[1]; }
+		if (m) { forced = /^\d{1,2}$/.test(m[1]) ? year + '-12-' + pad(parseInt(m[1], 10)) : m[1]; allOpen = false; }
 	}
-	var today = forced || pragueToday();
+	var today = forced || realToday;
 
 	function doorDate(n) { return year + '-12-' + pad(n); }
+	function czDate(n) { return n + '. prosince'; }
 
 	/* ---------- Lišta: po 1. 1. se schová ---------- */
 	function updateBar() {
-		var bar = document.getElementById('sk-xbar');
+		var bar = $('sk-xbar');
 		if (!bar) { return; }
 		var after = bar.getAttribute('data-hide-after');
 		bar.hidden = !!(after && today >= after && !cfg.preview);
 	}
 
 	/* ---------- Adventní kalendář ---------- */
-	var grid = document.getElementById('sk-advent-grid');
-	var dlg = document.getElementById('sk-door-dlg');
-	var note = document.getElementById('sk-advent-note');
-	var greet = document.getElementById('sk-advent-greet');
+	var grid = $('sk-advent-grid');
+	var dlg = $('sk-door-dlg');
+	var card = $('sk-card');
+	var note = $('sk-advent-note');
+	var greet = $('sk-advent-greet');
+	var count = $('sk-advent-count');
 	var byNum = {};
 	(cfg.doors || []).forEach(function (d) { byNum[d.n] = d; });
 
-	function czDate(n) { return n + '. prosince'; }
+	function isOpen(n) { return allOpen || today >= doorDate(n); }
+
+	function daysTo(a, b) { return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 86400000); }
 
 	function updateDoors() {
 		if (!grid) { return; }
@@ -52,7 +58,7 @@
 		for (var i = 0; i < doors.length; i++) {
 			var el = doors[i];
 			var n = parseInt(el.getAttribute('data-n'), 10);
-			var open = today >= doorDate(n);
+			var open = isOpen(n);
 			var isToday = today === doorDate(n);
 			el.classList.toggle('is-open', open);
 			el.classList.toggle('is-locked', !open);
@@ -60,17 +66,22 @@
 			el.setAttribute('aria-disabled', open ? 'false' : 'true');
 			var sr = el.querySelector('.sk-door-sr');
 			if (sr) {
-				sr.textContent = 'Okénko ' + n + (open ? (isToday ? ', dnešní, klikněte pro otevření' : ', klikněte pro otevření') : ', zatím zavřené, otevře se ' + czDate(n));
+				sr.textContent = 'Okénko ' + n + (open ? ', klikněte pro otevření' : ', zatím zavřené, otevře se ' + czDate(n));
 			}
 		}
 		if (greet) { greet.hidden = !(today >= year + '-12-25' && today <= year + '-12-27'); }
+		if (count) {
+			var d = daysTo(today, year + '-12-24');
+			if (d > 1) { count.textContent = 'Do Štědrého dne zbývá ' + d + (d < 5 ? ' dny' : ' dní'); count.hidden = false; }
+			else if (d === 1) { count.textContent = 'Zítra je Štědrý den'; count.hidden = false; }
+			else if (d === 0) { count.textContent = 'Dnes je Štědrý den'; count.hidden = false; }
+			else { count.hidden = true; }
+		}
 		if (note) {
-			if (today < doorDate(1)) { note.textContent = 'První okénko se otevře 1. prosince.'; }
-			else if (today <= doorDate(24)) { note.textContent = 'Dnes je otevřeno ' + parseInt(today.slice(8), 10) + '. okénko.'; }
+			if (allOpen) { note.textContent = 'Náhled: všechna okénka jsou otevřená. Veřejnost je uvidí podle data.'; }
+			else if (today < doorDate(1)) { note.textContent = 'První okénko se otevře 1. prosince.'; }
+			else if (today < doorDate(24)) { note.textContent = 'Dnes je otevřeno ' + parseInt(today.slice(8), 10) + '. okénko. Další přibývají každý den.'; }
 			else { note.textContent = ''; }
-			if (today >= doorDate(1) && today < doorDate(24)) {
-				note.textContent += ' Další okénka se otevírají každý den.';
-			}
 		}
 	}
 
@@ -85,9 +96,9 @@
 		document.body.appendChild(c);
 		var g = c.getContext('2d');
 		g.scale(dpr, dpr);
-		var colors = ['#FECC06', '#E84F37', '#B2DCD9', '#A3CBD6', '#ffffff', '#E9B679'];
+		var colors = ['#FECC06', '#C0301F', '#2E8B57', '#ffffff', '#E24B37', '#FFF1B8'];
 		var ps = [];
-		for (var i = 0; i < 34; i++) {
+		for (var i = 0; i < 36; i++) {
 			var a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 6;
 			ps.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 3, r: 3 + Math.random() * 4, c: colors[i % colors.length], rot: Math.random() * 6, vr: (Math.random() - .5) * .4, star: i % 3 === 0 });
 		}
@@ -117,14 +128,26 @@
 		})(t0);
 	}
 
-	function showDoor(n, el, ev) {
+	// Otočení karty: čelní strana (hádanka) ↔ zadní strana (řešení).
+	function flip(on) {
+		if (!card) { return; }
+		card.classList.toggle('is-flipped', on);
+		var f = $('sk-card-front'), b = $('sk-card-back');
+		if (f) { if (on) { f.setAttribute('inert', ''); } else { f.removeAttribute('inert'); } }
+		if (b) { if (on) { b.removeAttribute('inert'); } else { b.setAttribute('inert', ''); } }
+	}
+
+	function showDoor(n, el) {
 		var d = byNum[n];
 		if (!d || !dlg) { return; }
-		document.getElementById('sk-door-big').textContent = n;
-		document.getElementById('sk-door-title').textContent = d.t;
-		document.getElementById('sk-door-text').textContent = d.x;
-		var a = document.getElementById('sk-door-link');
+		flip(false);
+		$('sk-door-big').textContent = n;
+		$('sk-door-title').textContent = d.t;
+		$('sk-door-text').textContent = d.x;
+		var a = $('sk-door-link');
 		if (d.u) { a.href = d.u; a.textContent = d.l || 'Více'; a.hidden = false; } else { a.hidden = true; }
+		var fb = $('sk-door-flip');
+		if (d.a) { fb.textContent = d.b || 'Ukaž řešení'; fb.hidden = false; $('sk-door-ans').textContent = d.a; } else { fb.hidden = true; }
 		if (typeof dlg.showModal === 'function') { dlg.showModal(); } else { dlg.setAttribute('open', ''); }
 		var r = el.getBoundingClientRect();
 		confetti(r.left + r.width / 2, r.top + r.height / 2);
@@ -135,8 +158,8 @@
 			var el = ev.target.closest && ev.target.closest('.sk-door');
 			if (!el) { return; }
 			var n = parseInt(el.getAttribute('data-n'), 10);
-			if (today >= doorDate(n)) {
-				showDoor(n, el, ev);
+			if (isOpen(n)) {
+				showDoor(n, el);
 			} else {
 				el.classList.remove('is-shake'); void el.offsetWidth; el.classList.add('is-shake');
 				if (note) { note.textContent = 'Okénko ' + n + ' se otevře ' + czDate(n) + '.'; }
@@ -145,9 +168,44 @@
 	}
 	if (dlg) {
 		dlg.addEventListener('click', function (ev) { if (ev.target === dlg) { dlg.close(); } });
+		var fl = $('sk-door-flip'), bk = $('sk-door-back');
+		if (fl) { fl.addEventListener('click', function () { flip(true); }); }
+		if (bk) { bk.addEventListener('click', function () { flip(false); }); }
 	}
 
-	/* ---------- Sníh (jen hlavní stránka, lehký) ---------- */
+	// Sněhulák po klepnutí poskočí.
+	var sneh = $('sk-snehulak');
+	if (sneh) {
+		sneh.addEventListener('click', function () {
+			sneh.classList.remove('is-hop'); void sneh.offsetWidth; sneh.classList.add('is-hop');
+		});
+	}
+
+	/* ---------- Sníh: velké rozeznatelné vločky + drobné tečky ---------- */
+	function flakeSprite(size, dpr) {
+		var s = Math.ceil(size * dpr), c = document.createElement('canvas');
+		c.width = c.height = s;
+		var g = c.getContext('2d');
+		g.translate(s / 2, s / 2); g.lineCap = 'round';
+		var L = s / 2 - 3 * dpr;
+		function arms(width, color) {
+			g.strokeStyle = color; g.lineWidth = width;
+			for (var i = 0; i < 6; i++) {
+				g.save(); g.rotate(i * Math.PI / 3);
+				g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -L);
+				g.moveTo(0, -L * .55); g.lineTo(-L * .28, -L * .78);
+				g.moveTo(0, -L * .55); g.lineTo(L * .28, -L * .78);
+				g.moveTo(0, -L * .28); g.lineTo(-L * .16, -L * .42);
+				g.moveTo(0, -L * .28); g.lineTo(L * .16, -L * .42);
+				g.stroke(); g.restore();
+			}
+		}
+		var w = Math.max(1.6 * dpr, s / 12);
+		arms(w + 2.4 * dpr, 'rgba(30,70,55,.38)');
+		arms(w, '#ffffff');
+		return c;
+	}
+
 	function snow() {
 		if (reduce || !document.querySelector('.sk-front')) { return; }
 		if (navigator.connection && navigator.connection.saveData) { return; }
@@ -157,30 +215,47 @@
 		document.body.appendChild(c);
 		var g = c.getContext('2d');
 		var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-		var W = 0, H = 0, flakes = [], running = true;
+		var sprites = [flakeSprite(22, dpr), flakeSprite(34, dpr), flakeSprite(48, dpr)];
+		var W = 0, H = 0, flakes = [], dots = [], running = true;
 
+		function makeFlake(anywhere) {
+			var k = Math.floor(Math.random() * 3);
+			return { k: k, x: Math.random() * W, y: anywhere ? Math.random() * H : -50, v: .35 + (2 - k) * .12 + Math.random() * .25, d: Math.random() * 6.28, s: .004 + Math.random() * .008, a: Math.random() * 6.28, ra: (Math.random() - .5) * .012 };
+		}
+		function makeDot(anywhere) {
+			var big = Math.random();
+			return { x: Math.random() * W, y: anywhere ? Math.random() * H : -10, r: 1.2 + big * big * 2.4, v: .4 + big * .8, d: Math.random() * 6.28, s: .004 + Math.random() * .01 };
+		}
 		function size() {
 			W = window.innerWidth; H = window.innerHeight;
 			c.width = W * dpr; c.height = H * dpr;
 			g.setTransform(dpr, 0, 0, dpr, 0, 0);
-			var n = W < 700 ? 24 : 55;
-			while (flakes.length < n) { flakes.push(make(true)); }
-			flakes.length = n;
-		}
-		function make(anywhere) {
-			var big = Math.random();
-			return { x: Math.random() * W, y: anywhere ? Math.random() * H : -10, r: 1.4 + big * big * 3.2, v: .35 + big * .9, d: Math.random() * 6.28, s: .004 + Math.random() * .01 };
+			var nf = W < 700 ? 7 : 15, nd = W < 700 ? 14 : 36;
+			while (flakes.length < nf) { flakes.push(makeFlake(true)); }
+			flakes.length = nf;
+			while (dots.length < nd) { dots.push(makeDot(true)); }
+			dots.length = nd;
 		}
 		function draw() {
 			if (!running) { return; }
 			g.clearRect(0, 0, W, H);
+			var i, f, sp, sz;
+			for (i = 0; i < flakes.length; i++) {
+				f = flakes[i];
+				f.y += f.v; f.d += f.s; f.a += f.ra; f.x += Math.sin(f.d) * .5;
+				if (f.y > H + 50) { flakes[i] = makeFlake(false); continue; }
+				sp = sprites[f.k]; sz = sp.width / dpr;
+				g.save(); g.translate(f.x, f.y); g.rotate(f.a);
+				g.drawImage(sp, -sz / 2, -sz / 2, sz, sz);
+				g.restore();
+			}
 			g.fillStyle = 'rgba(255,255,255,.92)';
-			g.strokeStyle = 'rgba(60,50,49,.10)';
+			g.strokeStyle = 'rgba(30,70,55,.18)';
 			g.lineWidth = 1;
-			for (var i = 0; i < flakes.length; i++) {
-				var f = flakes[i];
+			for (i = 0; i < dots.length; i++) {
+				f = dots[i];
 				f.y += f.v; f.d += f.s; f.x += Math.sin(f.d) * .45;
-				if (f.y > H + 10) { flakes[i] = make(false); continue; }
+				if (f.y > H + 10) { dots[i] = makeDot(false); continue; }
 				g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.2832); g.fill(); g.stroke();
 			}
 			requestAnimationFrame(draw);
@@ -204,13 +279,18 @@
 			opts += '<option value="' + year + '-12-' + pad(d) + '">' + d + '. 12.</option>';
 		}
 		opts += '<option value="' + (year + 1) + '-01-01">1. 1.</option>';
-		box.innerHTML = '<b>Náhled vánočního motivu</b><br>Vidíš ho jen ty. Veřejnost zatím nic nevidí.<label>Zkusit jiné datum<select id="sk-xprev-d">' + opts + '</select></label><button type="button" id="sk-xprev-x">Skrýt</button>';
+		box.innerHTML = '<b>Náhled vánočního motivu</b><br>Vidíš ho jen ty, veřejnost zatím nic nevidí.'
+			+ '<label><input type="checkbox" id="sk-xprev-all"' + (allOpen ? ' checked' : '') + '>Všechna okénka otevřená</label>'
+			+ '<label>Datum pro zkoušku<select id="sk-xprev-d">' + opts + '</select></label>'
+			+ '<button type="button" id="sk-xprev-x">Skrýt</button>';
 		document.body.appendChild(box);
-		document.getElementById('sk-xprev-d').addEventListener('change', function () {
-			today = this.value || pragueToday();
+		$('sk-xprev-all').addEventListener('change', function () { allOpen = this.checked; updateDoors(); });
+		$('sk-xprev-d').addEventListener('change', function () {
+			today = this.value || realToday;
+			if (this.value) { allOpen = false; $('sk-xprev-all').checked = false; }
 			updateDoors(); updateBar();
 		});
-		document.getElementById('sk-xprev-x').addEventListener('click', function () { box.remove(); });
+		$('sk-xprev-x').addEventListener('click', function () { box.remove(); });
 	}
 
 	updateBar();

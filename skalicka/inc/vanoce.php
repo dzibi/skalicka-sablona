@@ -39,28 +39,28 @@ add_filter( 'body_class', function ( $c ) {
 function skalicka_xmas_doors() {
 	$d = array(
 		1  => array( 'Vítejte v adventu', 'Do Vánoc otevíráme každý den jedno okénko. Čekají vás hádanky, nápady na hraní doma a informace z herny. Okénka se otevírají podle data, tak se k nám vracejte.' ),
-		2  => array( 'Hádanka', 'Má spoustu jehliček, ale nic neušije. Stojí v pokoji, svítí a voní. Co je to? Řešení: vánoční stromek.' ),
+		2  => array( 'Hádanka', 'Má spoustu jehliček, ale nic neušije. Stojí v pokoji, svítí a voní. Co je to?', null, null, 'Vánoční stromek.', 'Ukaž řešení' ),
 		3  => array( 'Tip na doma: papírové vločky', 'Čtvercový papír několikrát přeložte a ostrými nůžkami (s dohledem dospělého) vystřihněte do okrajů tvary. Po rozložení vznikne vločka. Každá je jiná, tak jako každé dítě. Nalepte je na okno.' ),
 		4  => array( 'Barborky', 'Dnes je svatá Barbora. Podle tradice se dnes řežou třešňové větvičky, barborky. Dáte je do vázy s vodou, a když do Vánoc rozkvetou, má to přinést štěstí.' ),
 		5  => array( 'Dnes večer chodí Mikuláš', 'Mikuláš, anděl a čert obcházejí děti. Tip: zahrajte si doma na Mikuláše. Kdo je anděl, kdo čert a kdo přednese básničku?' ),
-		6  => array( 'Hádanka', 'Přichází v zimě bez klepání a bílý kabát dává všem, kam sáhne. Co je to? Řešení: sníh.' ),
+		6  => array( 'Hádanka', 'Přichází v zimě bez klepání a bílý kabát dává všem, kam sáhne. Co je to?', null, null, 'Sníh.', 'Ukaž řešení' ),
 		7  => array( 'Členství v herně', 'Měsíční členství znamená neomezený vstup pro jedno dítě a tematické akce a lekce zdarma po předchozí rezervaci. Jak to funguje, najdete na stránce Členství.', 'clenstvi', 'Jak funguje členství' ),
 		8  => array( 'Tip na doma: Ježíškova pošta', 'Pomozte dětem napsat nebo nakreslit dopis Ježíškovi. I čtyřleté dítě nakreslí, co chce, a vy připíšete slova. Dopis pak dejte za okno nebo na parapet.' ),
-		9  => array( 'Vtip', 'Co řekl jeden sněhulák druhému? Voníš mrkví.' ),
+		9  => array( 'Vtip', 'Co řekl jeden sněhulák druhému?', null, null, 'Voníš mrkví.', 'Ukaž pointu' ),
 		10 => array( 'Pohybovky ve čtvrtek', 'Každý čtvrtek v 16:00 máme Pohybovky pro děti od 3 do 6 let: tanec, dětská jóga a pohybové hry, každý týden jiný program. Počet míst je omezený, rezervace online.', 'lekce', 'Lekce a rezervace' ),
 		11 => array( 'Tip na doma: zimní výprava', 'Vezměte děti na krátkou procházku a hledejte stopy. Která zvířata tu šla před vámi? Ptáci, psi, zajíci? Doma pak stopy nakreslete.' ),
-		12 => array( 'Hádanka', 'Visí na stromku, je kulatá a třpytivá a odrazí vaši tvář. Co je to? Řešení: vánoční baňka.' ),
+		12 => array( 'Hádanka', 'Visí na stromku, je kulatá a třpytivá a odrazí vaši tvář. Co je to?', null, null, 'Vánoční baňka.', 'Ukaž řešení' ),
 		13 => array( 'Svatá Lucie', 'Dnes je svatá Lucie. Podle tradice se kolem Barbory nebo Lucie zasévá vánoční pšenice, aby byla do svátků zelená. Zkuste to s dětmi, stačí talířek, vlhká vata a zrnka pšenice. Zalévejte a sledujte, jak roste.' ),
 		14 => array( 'Narozeniny v herně', 'Plánujete oslavu v novém roce? Podívejte se, jak oslavy u nás fungují a co je potřeba domluvit.', 'oslavy', 'Oslavy v herně' ),
 		15 => array( 'Tip na doma: papírový řetěz', 'Nastříhejte barevný papír na proužky a spojujte je do kroužků. Řetěz může růst celý týden, každý den o jeden kroužek. Do Štědrého dne vám dojde až ke stromku.' ),
 		16 => array( 'Kavárna', 'Zatímco děti hrají, vy si v klidu dáte kávu nebo něco k jídlu. Aktuální nabídku najdete v menu na webu.', 'menu', 'Menu kavárny' ),
-		17 => array( 'Hádanka', 'Zvoní, ale nemá pusu. Visí na saních, na dveřích i u kapsy. Co je to? Řešení: rolnička.' ),
+		17 => array( 'Hádanka', 'Zvoní, ale nemá pusu. Visí na saních, na dveřích i u kapsy. Co je to?', null, null, 'Rolnička.', 'Ukaž řešení' ),
 		18 => array( 'Tip na doma: minuta ticha', 'Zkuste s dětmi jednu minutu úplně ticha. Kdo uslyší nejvíc zvuků, vyhrál. Je to dobré na zklidnění před večerem, a nejde o žádnou soutěž.' ),
-		19 => array( 'Vtip', 'Jak se jmenuje sněhulák v létě? Kaluž.' ),
+		19 => array( 'Vtip', 'Jak se jmenuje sněhulák v létě?', null, null, 'Kaluž.', 'Ukaž pointu' ),
 		20 => array( 'Kdy máme zavřeno', 'O svátcích máme zavřeno 25.–27. 12. a 1. 1. Všechny změny otevírací doby najdete v kalendáři a v semaforu nahoře na stránce.', 'kalendar', 'Kalendář herny' ),
 		21 => array( 'Nejkratší den roku', 'Dnes je zimní slunovrat, nejkratší den a nejdelší noc v roce. Od zítřka se dny zase pomalu prodlužují.' ),
 		22 => array( 'Tip na doma: ledová ozdoba', 'Při mrazu dejte ven misku s vodou, do ní šišku, větvičku nebo bobule a provázek. Ráno z ní bude ledová ozdoba na zahradu nebo balkon.' ),
-		23 => array( 'Hádanka', 'Čím víc ho zahříváte, tím víc se z něj ztrácí. Je bílý a má mrkev místo nosu. Co je to? Řešení: sněhulák.' ),
+		23 => array( 'Hádanka', 'Čím víc ho zahříváte, tím víc se z něj ztrácí. Je bílý a má mrkev místo nosu. Co je to?', null, null, 'Sněhulák.', 'Ukaž řešení' ),
 		24 => array( 'Štědrý den', 'Děkujeme, že jste s námi byli celý rok. Přejeme klidné a veselé Vánoce a ať Ježíšek nosí, co si děti přejí. Aktuální otevírací dobu najdete nahoře na stránce.' ),
 	);
 	$links = array(
@@ -73,9 +73,13 @@ function skalicka_xmas_doors() {
 	$out = array();
 	foreach ( $d as $n => $row ) {
 		$item = array( 'n' => $n, 't' => $row[0], 'x' => $row[1] );
-		if ( isset( $row[2], $links[ $row[2] ] ) ) {
+		if ( ! empty( $row[2] ) && isset( $links[ $row[2] ] ) ) {
 			$item['u'] = $links[ $row[2] ];
 			$item['l'] = $row[3];
+		}
+		if ( ! empty( $row[4] ) ) {
+			$item['a'] = $row[4];
+			$item['b'] = $row[5];
 		}
 		$out[] = $item;
 	}
@@ -116,8 +120,96 @@ add_action( 'wp_body_open', function () {
 	<?php
 }, 5 );
 
+/* ---------- Kresby (vlastní, ploché, v barvách značky) ---------- */
+
+function skalicka_xmas_svg( $name ) {
+	$o = 'stroke="#3C3231" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+	switch ( $name ) {
+		case 'snehulak':
+			return '<svg class="sk-xc sk-xc-snehulak" viewBox="0 0 120 160" aria-hidden="true">'
+				. '<ellipse cx="60" cy="153" rx="36" ry="5" fill="rgba(0,0,0,.16)"/>'
+				. '<path d="M26 104 L6 88 M12 94 L6 101" fill="none" stroke="#6B4A2F" stroke-width="4" stroke-linecap="round"/>'
+				. '<path d="M94 104 L114 88 M108 94 L114 101" fill="none" stroke="#6B4A2F" stroke-width="4" stroke-linecap="round"/>'
+				. '<circle cx="60" cy="112" r="38" fill="#fff" ' . $o . '/>'
+				. '<circle cx="60" cy="58" r="27" fill="#fff" ' . $o . '/>'
+				. '<path d="M33 46 Q60 2 87 46 Z" fill="#2E8B57" ' . $o . '/>'
+				. '<rect x="30" y="42" width="60" height="11" rx="5.5" fill="#fff" ' . $o . '/>'
+				. '<circle cx="60" cy="12" r="7" fill="#fff" ' . $o . '/>'
+				. '<g class="sk-xc-oci"><circle cx="50" cy="62" r="3.4" fill="#3C3231"/><circle cx="70" cy="62" r="3.4" fill="#3C3231"/></g>'
+				. '<path d="M60 67 L90 72 L60 76 Z" fill="#F28C28" ' . $o . '/>'
+				. '<g fill="#3C3231"><circle cx="47" cy="75" r="1.8"/><circle cx="52" cy="80" r="1.8"/><circle cx="60" cy="82" r="1.8"/><circle cx="68" cy="80" r="1.8"/><circle cx="73" cy="75" r="1.8"/></g>'
+				. '<rect x="68" y="88" width="14" height="30" rx="5" fill="#C8361F" ' . $o . '/>'
+				. '<rect x="34" y="82" width="52" height="13" rx="6.5" fill="#C8361F" ' . $o . '/>'
+				. '<path d="M46 83v11M60 83v11M74 83v11" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'
+				. '<g fill="#3C3231"><circle cx="58" cy="108" r="4"/><circle cx="58" cy="124" r="4"/><circle cx="58" cy="140" r="4"/></g>'
+				. '</svg>';
+		case 'jezisek':
+			return '<svg class="sk-xc sk-xc-jezisek" viewBox="0 0 110 135" aria-hidden="true">'
+				. '<ellipse cx="28" cy="74" rx="22" ry="31" transform="rotate(-18 28 74)" fill="#fff" ' . $o . '/>'
+				. '<ellipse cx="82" cy="74" rx="22" ry="31" transform="rotate(18 82 74)" fill="#fff" ' . $o . '/>'
+				. '<path d="M28 130 L40 68 H70 L82 130 Z" fill="#FFF1B8" ' . $o . '/>'
+				. '<path d="M29 122 L81 122 L82 130 L28 130 Z" fill="#FECC06" ' . $o . '/>'
+				. '<circle cx="55" cy="46" r="22" fill="#F6D2B8" ' . $o . '/>'
+				. '<path d="M34 42 Q36 20 57 21 Q77 22 76 42 Q66 30 55 32 Q44 32 34 42 Z" fill="#E9B679" ' . $o . '/>'
+				. '<path d="M52 21 Q58 10 64 18" fill="none" ' . $o . '/>'
+				. '<ellipse cx="55" cy="14" rx="18" ry="5.5" fill="none" stroke="#FECC06" stroke-width="5"/>'
+				. '<path d="M45 49 q3.5 3.5 7 0 M58 49 q3.5 3.5 7 0" fill="none" stroke="#3C3231" stroke-width="2.4" stroke-linecap="round"/>'
+				. '<circle cx="42" cy="56" r="4" fill="#F4A9A0" opacity=".8"/><circle cx="68" cy="56" r="4" fill="#F4A9A0" opacity=".8"/>'
+				. '<path d="M50 58 q5 5 10 0" fill="none" stroke="#3C3231" stroke-width="2.4" stroke-linecap="round"/>'
+				. '<path d="M55 82 L58.6 90.4 L67.6 91 L60.7 96.8 L63 105.6 L55 100.8 L47 105.6 L49.3 96.8 L42.4 91 L51.4 90.4 Z" fill="#FECC06" ' . $o . '/>'
+				. '<circle cx="40" cy="92" r="6" fill="#F6D2B8" ' . $o . '/><circle cx="70" cy="92" r="6" fill="#F6D2B8" ' . $o . '/>'
+				. '</svg>';
+		case 'stromek':
+			return '<svg class="sk-xc sk-xc-stromek" viewBox="0 0 100 135" aria-hidden="true">'
+				. '<rect x="42" y="106" width="16" height="22" rx="2" fill="#8B5A2B" ' . $o . '/>'
+				. '<path d="M50 16 L78 54 H22 Z" fill="#2E8B57" ' . $o . '/>'
+				. '<path d="M50 38 L84 82 H16 Z" fill="#2E8B57" ' . $o . '/>'
+				. '<path d="M50 64 L91 110 H9 Z" fill="#2E8B57" ' . $o . '/>'
+				. '<path d="M50 4 L53.4 11.6 L61.6 12.2 L55.4 17.4 L57.4 25.4 L50 21 L42.6 25.4 L44.6 17.4 L38.4 12.2 L46.6 11.6 Z" fill="#FECC06" ' . $o . '/>'
+				. '<g class="sk-xc-svetla"><circle cx="42" cy="50" r="4.6" fill="#C8361F" stroke="#3C3231" stroke-width="2"/><circle cx="60" cy="72" r="4.6" fill="#FECC06" stroke="#3C3231" stroke-width="2"/><circle cx="36" cy="84" r="4.6" fill="#fff" stroke="#3C3231" stroke-width="2"/><circle cx="66" cy="98" r="4.6" fill="#C8361F" stroke="#3C3231" stroke-width="2"/><circle cx="50" cy="60" r="4.6" fill="#fff" stroke="#3C3231" stroke-width="2"/><circle cx="24" cy="102" r="4.6" fill="#FECC06" stroke="#3C3231" stroke-width="2"/></g>'
+				. '</svg>';
+		case 'pernicek':
+			return '<svg class="sk-xc sk-xc-pernicek" viewBox="0 0 72 92" aria-hidden="true">'
+				. '<path d="M36 32 C22 32 16 37 8 39 C3 43 7 51 15 49 L23 47 C23 59 19 67 15 77 C13 84 21 86 27 82 L36 72 L45 82 C51 86 59 84 57 77 C53 67 49 59 49 47 L57 49 C65 51 69 43 64 39 C56 37 50 32 36 32 Z" fill="#C98A4B" ' . $o . '/>'
+				. '<circle cx="36" cy="19" r="14" fill="#C98A4B" ' . $o . '/>'
+				. '<g fill="#3C3231"><circle cx="31" cy="17" r="1.8"/><circle cx="41" cy="17" r="1.8"/></g>'
+				. '<path d="M30 23 q6 5 12 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'
+				. '<g fill="#C8361F"><circle cx="36" cy="46" r="2.8"/><circle cx="36" cy="57" r="2.8"/></g>'
+				. '<path d="M10 45 q3 4 6 0 M56 45 q3 4 6 0 M17 77 q4 3 8 0 M47 77 q4 3 8 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'
+				. '</svg>';
+	}
+	return '';
+}
+
+/** Zavěšená ozdoba: [barva, tvar, délka provázku]. */
+function skalicka_xmas_baubles() {
+	$set = array(
+		array( '#C8361F', 'koule', 26 ), array( '#FECC06', 'hvezda', 44 ), array( '#2E8B57', 'koule', 30 ), array( '#fff', 'kapka', 52 ),
+		array( '#C8361F', 'hvezda', 34 ), array( '#2E8B57', 'kapka', 46 ), array( '#FECC06', 'koule', 28 ), array( '#fff', 'koule', 40 ),
+		array( '#C8361F', 'kapka', 32 ), array( '#2E8B57', 'hvezda', 50 ), array( '#FECC06', 'kapka', 28 ), array( '#C8361F', 'koule', 42 ),
+	);
+	$o   = 'stroke="#3C3231" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
+	$out = '<div class="sk-baubles" aria-hidden="true">';
+	foreach ( $set as $i => $b ) {
+		list( $c, $t, $len ) = $b;
+		$h = $len + 36;
+		$body = '';
+		if ( 'koule' === $t ) {
+			$body = '<rect x="11" y="' . $len . '" width="10" height="6" rx="1.5" fill="#FECC06" ' . $o . '/><circle cx="16" cy="' . ( $len + 20 ) . '" r="14" fill="' . $c . '" ' . $o . '/><ellipse cx="11" cy="' . ( $len + 14 ) . '" rx="3.5" ry="5" fill="#fff" opacity=".55"/>';
+		} elseif ( 'kapka' === $t ) {
+			$body = '<rect x="11" y="' . $len . '" width="10" height="6" rx="1.5" fill="#FECC06" ' . $o . '/><path d="M16 ' . ( $len + 5 ) . ' C30 ' . ( $len + 18 ) . ' 28 ' . ( $len + 38 ) . ' 16 ' . ( $len + 38 ) . ' C4 ' . ( $len + 38 ) . ' 2 ' . ( $len + 18 ) . ' 16 ' . ( $len + 5 ) . ' Z" fill="' . $c . '" ' . $o . '/><ellipse cx="10" cy="' . ( $len + 22 ) . '" rx="3" ry="6" fill="#fff" opacity=".55"/>';
+			$h += 6;
+		} else {
+			$y    = $len + 18;
+			$body = '<path d="M16 ' . ( $y - 17 ) . ' L19.8 ' . ( $y - 6 ) . ' L31 ' . ( $y - 5 ) . ' L22 ' . ( $y + 3 ) . ' L25 ' . ( $y + 14 ) . ' L16 ' . ( $y + 8 ) . ' L7 ' . ( $y + 14 ) . ' L10 ' . ( $y + 3 ) . ' L1 ' . ( $y - 5 ) . ' L12.2 ' . ( $y - 6 ) . ' Z" fill="' . $c . '" ' . $o . '/>';
+		}
+		$out .= '<svg class="sk-bauble' . ( $i % 3 ? ' sk-bauble--d' : '' ) . '" style="--i:' . (int) $i . '" viewBox="0 0 32 ' . $h . '" width="32" height="' . $h . '"><path d="M16 0 V' . $len . '" stroke="#3C3231" stroke-width="1.8" fill="none"/>' . $body . '</svg>';
+	}
+	return $out . '</div>';
+}
+
 /**
- * Adventní kalendář na hlavní stránce: hned za úvodní sekci (hero).
+ * Adventní kalendář na hlavní stránce: hned za úvodní sekcí (hero).
  * Vrací HTML sekce, nebo prázdný řetězec, když je motiv vypnutý.
  */
 function skalicka_xmas_advent_html() {
@@ -125,15 +217,19 @@ function skalicka_xmas_advent_html() {
 		return '';
 	}
 	$poukazy = '' !== (string) skalicka_opt( 'xmas_poukazy' );
+	$bow     = '<span class="sk-door-bow" aria-hidden="true"></span>';
 	ob_start();
 	?>
-	<div class="wp-block-group sk-bg-modra sk-advent" id="advent">
+	<div class="wp-block-group sk-bg-vanoce sk-advent" id="advent">
+		<?php echo skalicka_xmas_baubles(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		<h2>Adventní kalendář</h2>
 		<p class="sk-advent-lead">Každý den jedno okénko: hádanka, nápad na hraní doma nebo informace z herny. Žádné slevy a žádné soutěže, jen drobná radost pro děti i rodiče.</p>
+		<p class="sk-advent-count" id="sk-advent-count" hidden></p>
 		<p class="sk-advent-greet" id="sk-advent-greet" hidden>Veselé Vánoce! O svátcích máme zavřeno, vidíme se 28. 12.</p>
 		<div class="sk-advent-grid" id="sk-advent-grid">
 			<?php for ( $i = 1; $i <= 24; $i++ ) : ?>
-				<button type="button" class="sk-door sk-door--<?php echo (int) ( $i % 5 ); ?>" data-n="<?php echo (int) $i; ?>" aria-disabled="true">
+				<button type="button" class="sk-door sk-door--<?php echo (int) ( $i % 4 ); ?>" data-n="<?php echo (int) $i; ?>" aria-disabled="true">
+					<?php echo $bow; // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					<span class="sk-door-n"><?php echo (int) $i; ?></span>
 					<span class="sk-door-s" aria-hidden="true"></span>
 					<span class="screen-reader-text sk-door-sr">Okénko <?php echo (int) $i; ?>, zatím zavřené</span>
@@ -144,12 +240,30 @@ function skalicka_xmas_advent_html() {
 		<?php if ( $poukazy ) : ?>
 			<p class="sk-advent-gift"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8c-1.5-4-6-4-5-1 .6 1.7 3.2 1 5 1zm0 0c1.5-4 6-4 5-1-.6 1.7-3.2 1-5 1z"/></svg> Dárkové poukazy jsou k dostání v herně.</p>
 		<?php endif; ?>
+		<div class="sk-advent-deco" aria-hidden="true">
+			<button type="button" class="sk-deco-snehulak" id="sk-snehulak" tabindex="-1"><?php echo skalicka_xmas_svg( 'snehulak' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+			<span class="sk-deco-pernicek"><?php echo skalicka_xmas_svg( 'pernicek' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+			<span class="sk-deco-stromek"><?php echo skalicka_xmas_svg( 'stromek' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+		</div>
 		<dialog class="sk-door-dlg" id="sk-door-dlg" aria-labelledby="sk-door-title">
+			<span class="sk-door-jez" aria-hidden="true"><?php echo skalicka_xmas_svg( 'jezisek' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 			<form method="dialog"><button class="sk-door-x" aria-label="Zavřít">×</button></form>
-			<p class="sk-door-big" id="sk-door-big"></p>
-			<h3 id="sk-door-title"></h3>
-			<p id="sk-door-text"></p>
-			<p><a class="sk-btn" id="sk-door-link" href="#" hidden></a></p>
+			<div class="sk-card-wrap">
+				<div class="sk-card" id="sk-card">
+					<div class="sk-card-f sk-card-front" id="sk-card-front">
+						<p class="sk-door-big" id="sk-door-big"></p>
+						<h3 id="sk-door-title"></h3>
+						<p id="sk-door-text"></p>
+						<p class="sk-card-act"><button type="button" class="sk-btn" id="sk-door-flip" hidden></button></p>
+						<p class="sk-card-act"><a class="sk-btn" id="sk-door-link" href="#" hidden></a></p>
+					</div>
+					<div class="sk-card-f sk-card-back" id="sk-card-back" inert>
+						<p class="sk-door-big sk-door-big--a">Řešení</p>
+						<p class="sk-card-ans" id="sk-door-ans"></p>
+						<p class="sk-card-act"><button type="button" class="sk-btn sk-btn--light" id="sk-door-back">Zpět na kartu</button></p>
+					</div>
+				</div>
+			</div>
 		</dialog>
 	</div>
 	<?php
