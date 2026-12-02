@@ -146,6 +146,8 @@
 		$('sk-door-text').textContent = d.x;
 		var a = $('sk-door-link');
 		if (d.u) { a.href = d.u; a.textContent = d.l || 'Více'; a.hidden = false; } else { a.hidden = true; }
+		var cb = $('sk-door-candles'), tp = d.c ? $('sk-candles-' + d.c) : null;
+		if (cb) { if (tp) { cb.innerHTML = tp.innerHTML; cb.hidden = false; } else { cb.innerHTML = ''; cb.hidden = true; } }
 		var fb = $('sk-door-flip');
 		if (d.a) { fb.textContent = d.b || 'Ukaž řešení'; fb.hidden = false; $('sk-door-ans').textContent = d.a; } else { fb.hidden = true; }
 		if (typeof dlg.showModal === 'function') { dlg.showModal(); } else { dlg.setAttribute('open', ''); }

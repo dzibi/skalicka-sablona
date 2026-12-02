@@ -144,3 +144,15 @@ body.sk-xmas{--xm-green:#1E6B46;--xm-green-d:#14452F;--xm-red:#C0301F;--xm-gold:
 .sk-front>.wp-block-group.sk-advent>.sk-baubles,.sk-front>.wp-block-group.sk-advent>.sk-advent-deco{margin:0!important;max-width:none}
 .sk-front>.wp-block-group.sk-advent>dialog.sk-door-dlg{margin:auto!important;max-width:none}
 .sk-front>.wp-block-group.sk-advent>.sk-advent-grid{margin-top:34px!important}
+
+/* Adventní věnec se svíčkami */
+.sk-candles{display:block;width:100%;height:auto}
+.sk-door-c{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:70%;pointer-events:none;z-index:3}
+.sk-door-c .sk-candles{filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+.sk-door-candles{width:min(240px,70%);margin:0 auto 10px}
+.sk-flame{transform-box:fill-box;transform-origin:50% 100%;animation:sk-flame 1.3s ease-in-out infinite alternate}
+.sk-flame:nth-of-type(2n){animation-delay:-.5s}
+@keyframes sk-flame{from{transform:scale(1,.94) rotate(-2deg)}to{transform:scale(.95,1.06) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.sk-flame{animation:none}}
+.sk-door:has(.sk-door-c) .sk-door-n{top:36%;width:44%;font-size:clamp(1.4rem,5vw,2rem)}
+.sk-door:has(.sk-door-c) .sk-door-c{width:58%;bottom:5%}

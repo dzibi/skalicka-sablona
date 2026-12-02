@@ -43,21 +43,21 @@ function skalicka_xmas_doors() {
 		3  => array( 'Tip na doma: papírové vločky', 'Čtvercový papír několikrát přeložte a ostrými nůžkami (s dohledem dospělého) vystřihněte do okrajů tvary. Po rozložení vznikne vločka. Každá je jiná, tak jako každé dítě. Nalepte je na okno.' ),
 		4  => array( 'Barborky', 'Dnes je svatá Barbora. Podle tradice se dnes řežou třešňové větvičky, barborky. Dáte je do vázy s vodou, a když do Vánoc rozkvetou, má to přinést štěstí.' ),
 		5  => array( 'Dnes večer chodí Mikuláš', 'Mikuláš, anděl a čert obcházejí děti. Tip: zahrajte si doma na Mikuláše. Kdo je anděl, kdo čert a kdo přednese básničku?' ),
-		6  => array( 'Hádanka', 'Přichází v zimě bez klepání a bílý kabát dává všem, kam sáhne. Co je to?', null, null, 'Sníh.', 'Ukaž řešení' ),
+		6  => array( '2. adventní neděle', 'Dnes je druhá adventní neděle, na adventním věnci hoří dvě svíčky. Každou adventní neděli se zapaluje o jednu víc, až na Štědrý den svítí všechny čtyři. Zkuste si s dětmi doma zapálit svíčku a chvíli se na ni jen dívat.', null, null, null, null, 2 ),
 		7  => array( 'Členství v herně', 'Měsíční členství znamená neomezený vstup pro jedno dítě a tematické akce a lekce zdarma po předchozí rezervaci. Jak to funguje, najdete na stránce Členství.', 'clenstvi', 'Jak funguje členství' ),
 		8  => array( 'Tip na doma: Ježíškova pošta', 'Pomozte dětem napsat nebo nakreslit dopis Ježíškovi. I čtyřleté dítě nakreslí, co chce, a vy připíšete slova. Dopis pak dejte za okno nebo na parapet.' ),
 		9  => array( 'Vtip', 'Co řekl jeden sněhulák druhému?', null, null, 'Voníš mrkví.', 'Ukaž pointu' ),
-		10 => array( 'Pohybovky ve čtvrtek', 'Každý čtvrtek v 16:00 máme Pohybovky pro děti od 3 do 6 let: tanec, dětská jóga a pohybové hry, každý týden jiný program. Počet míst je omezený, rezervace online.', 'lekce', 'Lekce a rezervace' ),
+		10 => array( 'Hádanka', 'Přichází v zimě bez klepání a bílý kabát dává všem, kam sáhne. Co je to?', null, null, 'Sníh.', 'Ukaž řešení' ),
 		11 => array( 'Tip na doma: zimní výprava', 'Vezměte děti na krátkou procházku a hledejte stopy. Která zvířata tu šla před vámi? Ptáci, psi, zajíci? Doma pak stopy nakreslete.' ),
 		12 => array( 'Hádanka', 'Visí na stromku, je kulatá a třpytivá a odrazí vaši tvář. Co je to?', null, null, 'Vánoční baňka.', 'Ukaž řešení' ),
-		13 => array( 'Svatá Lucie', 'Dnes je svatá Lucie. Podle tradice se kolem Barbory nebo Lucie zasévá vánoční pšenice, aby byla do svátků zelená. Zkuste to s dětmi, stačí talířek, vlhká vata a zrnka pšenice. Zalévejte a sledujte, jak roste.' ),
+		13 => array( '3. adventní neděle a svatá Lucie', 'Dnes je třetí adventní neděle, na věnci hoří tři svíčky. A také svatá Lucie: podle tradice se kolem Barbory nebo Lucie zasévá vánoční pšenice, aby byla do svátků zelená. Stačí talířek, vlhká vata a zrnka pšenice. Zalévejte a sledujte, jak roste.', null, null, null, null, 3 ),
 		14 => array( 'Narozeniny v herně', 'Plánujete oslavu v novém roce? Podívejte se, jak oslavy u nás fungují a co je potřeba domluvit.', 'oslavy', 'Oslavy v herně' ),
 		15 => array( 'Tip na doma: papírový řetěz', 'Nastříhejte barevný papír na proužky a spojujte je do kroužků. Řetěz může růst celý týden, každý den o jeden kroužek. Do Štědrého dne vám dojde až ke stromku.' ),
 		16 => array( 'Kavárna', 'Zatímco děti hrají, vy si v klidu dáte kávu nebo něco k jídlu. Aktuální nabídku najdete v menu na webu.', 'menu', 'Menu kavárny' ),
 		17 => array( 'Hádanka', 'Zvoní, ale nemá pusu. Visí na saních, na dveřích i u kapsy. Co je to?', null, null, 'Rolnička.', 'Ukaž řešení' ),
 		18 => array( 'Tip na doma: minuta ticha', 'Zkuste s dětmi jednu minutu úplně ticha. Kdo uslyší nejvíc zvuků, vyhrál. Je to dobré na zklidnění před večerem, a nejde o žádnou soutěž.' ),
 		19 => array( 'Vtip', 'Jak se jmenuje sněhulák v létě?', null, null, 'Kaluž.', 'Ukaž pointu' ),
-		20 => array( 'Kdy máme zavřeno', 'O svátcích máme zavřeno 25.–27. 12. a 1. 1. Všechny změny otevírací doby najdete v kalendáři a v semaforu nahoře na stránce.', 'kalendar', 'Kalendář herny' ),
+		20 => array( '4. adventní neděle', 'Dnes je čtvrtá adventní neděle, na věnci hoří všechny čtyři svíčky. Do Štědrého dne zbývají čtyři dny. Pozor, o svátcích máme zavřeno 25.–27. 12. a 1. 1. Všechny změny otevírací doby najdete v kalendáři.', 'kalendar', 'Kalendář herny', null, null, 4 ),
 		21 => array( 'Nejkratší den roku', 'Dnes je zimní slunovrat, nejkratší den a nejdelší noc v roce. Od zítřka se dny zase pomalu prodlužují.' ),
 		22 => array( 'Tip na doma: ledová ozdoba', 'Při mrazu dejte ven misku s vodou, do ní šišku, větvičku nebo bobule a provázek. Ráno z ní bude ledová ozdoba na zahradu nebo balkon.' ),
 		23 => array( 'Hádanka', 'Čím víc ho zahříváte, tím víc se z něj ztrácí. Je bílý a má mrkev místo nosu. Co je to?', null, null, 'Sněhulák.', 'Ukaž řešení' ),
@@ -76,6 +76,9 @@ function skalicka_xmas_doors() {
 		if ( ! empty( $row[2] ) && isset( $links[ $row[2] ] ) ) {
 			$item['u'] = $links[ $row[2] ];
 			$item['l'] = $row[3];
+		}
+		if ( ! empty( $row[6] ) ) {
+			$item['c'] = (int) $row[6];
 		}
 		if ( ! empty( $row[4] ) ) {
 			$item['a'] = $row[4];
@@ -212,6 +215,25 @@ function skalicka_xmas_baubles() {
  * Adventní kalendář na hlavní stránce: hned za úvodní sekcí (hero).
  * Vrací HTML sekce, nebo prázdný řetězec, když je motiv vypnutý.
  */
+/**
+ * Adventní věnec: čtyři svíčky, prvních $n hoří (SVG).
+ */
+function skalicka_xmas_candles( $n, $cls = 'sk-candles' ) {
+	$n    = max( 0, min( 4, (int) $n ) );
+	$cols = array( '#C8361F', '#FFF8F2', '#C8361F', '#FFF8F2' );
+	$out  = '<svg class="' . esc_attr( $cls ) . '" viewBox="0 0 130 84" role="img" aria-label="' . esc_attr( $n . ( 1 === $n ? ' svíčka hoří' : ( $n < 5 ? ' svíčky hoří' : ' svíček hoří' ) ) ) . '">';
+	$out .= '<ellipse cx="65" cy="74" rx="62" ry="9" fill="#1E6B46"/><ellipse cx="65" cy="72" rx="56" ry="6" fill="#2E8B57"/>';
+	for ( $i = 0; $i < 4; $i++ ) {
+		$x    = 17 + $i * 32;
+		$out .= '<rect x="' . ( $x - 7 ) . '" y="30" width="14" height="42" rx="3" fill="' . $cols[ $i ] . '" stroke="#3C3231" stroke-width="2"/>';
+		$out .= '<path d="M' . $x . ' 30v-5" stroke="#3C3231" stroke-width="2" stroke-linecap="round"/>';
+		if ( $i < $n ) {
+			$out .= '<g class="sk-flame"><ellipse cx="' . $x . '" cy="14" rx="9" ry="13" fill="#FFE27A" opacity=".45"/><path d="M' . $x . ' 2c5 7 7 11 7 16a7 7 0 0 1-14 0c0-5 2-9 7-16z" fill="#FECC06" stroke="#E8590C" stroke-width="1.5"/><path d="M' . $x . ' 11c2.5 3.5 3.5 6 3.5 8.5a3.5 3.5 0 0 1-7 0c0-2.5 1-5 3.5-8.5z" fill="#FF8A3D"/></g>';
+		}
+	}
+	return $out . '</svg>';
+}
+
 function skalicka_xmas_advent_html() {
 	if ( 'off' === skalicka_xmas_mode() ) {
 		return '';
@@ -232,6 +254,9 @@ function skalicka_xmas_advent_html() {
 					<?php echo $bow; // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					<span class="sk-door-n"><?php echo (int) $i; ?></span>
 					<span class="sk-door-s" aria-hidden="true"></span>
+					<?php if ( in_array( $i, array( 6, 13, 20 ), true ) ) : ?>
+						<span class="sk-door-c" aria-hidden="true"><?php echo skalicka_xmas_candles( 6 === $i ? 2 : ( 13 === $i ? 3 : 4 ), 'sk-candles sk-candles--s' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+					<?php endif; ?>
 					<span class="screen-reader-text sk-door-sr">Okénko <?php echo (int) $i; ?>, zatím zavřené</span>
 				</button>
 			<?php endfor; ?>
@@ -245,6 +270,9 @@ function skalicka_xmas_advent_html() {
 			<span class="sk-deco-pernicek"><?php echo skalicka_xmas_svg( 'pernicek' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 			<span class="sk-deco-stromek"><?php echo skalicka_xmas_svg( 'stromek' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 		</div>
+		<?php for ( $c = 2; $c <= 4; $c++ ) : ?>
+			<template id="sk-candles-<?php echo (int) $c; ?>"><?php echo skalicka_xmas_candles( $c, 'sk-candles sk-candles--l' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></template>
+		<?php endfor; ?>
 		<dialog class="sk-door-dlg" id="sk-door-dlg" aria-labelledby="sk-door-title">
 			<span class="sk-door-jez" aria-hidden="true"><?php echo skalicka_xmas_svg( 'jezisek' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 			<form method="dialog"><button class="sk-door-x" aria-label="Zavřít">×</button></form>
@@ -252,6 +280,7 @@ function skalicka_xmas_advent_html() {
 				<div class="sk-card" id="sk-card">
 					<div class="sk-card-f sk-card-front" id="sk-card-front">
 						<p class="sk-door-big" id="sk-door-big"></p>
+						<div class="sk-door-candles" id="sk-door-candles" hidden></div>
 						<h3 id="sk-door-title"></h3>
 						<p id="sk-door-text"></p>
 						<p class="sk-card-act"><button type="button" class="sk-btn" id="sk-door-flip" hidden></button></p>
