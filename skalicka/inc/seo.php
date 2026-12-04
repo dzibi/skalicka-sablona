@@ -53,7 +53,7 @@ function skalicka_seo_descriptions() {
 		'menu'                           => 'Menu kavárny v herně v OC Skalka, Příbram: káva, domácí limonády, vafle, toasty a pizza s cenami a fotkami. Členové mají 10 % z celého účtu.',
 		'clenstvi'                       => 'Členství v herně Skalička: neomezený vstup pro dítě, lekce a tematické akce zdarma, 10 % v kavárně i z ceny oslavy. Platba kartou online, zrušíte kdykoli.',
 		'lekce'                          => 'Pohybovky pro děti 3–6 let v Příbrami: tanec, dětská jóga a pohybové hry. 45 minut v malé skupině do 8 dětí, 150 Kč i se vstupem do herny na celý den.',
-		'oslavy'                         => 'Dětské narozeniny v herně v OC Skalka, Příbram. Stůl pro 8–10 dětí, vlastní salonek pro 12 nebo celá herna. Připravíme a vyzdobíme, vy jen přijdete.',
+		'oslavy'                         => 'Dětské narozeniny v herně v OC Skalka, Příbram. Oslava u stolu (6 nebo 10 míst), vlastní salonek (12 míst) nebo celá herna (40 míst k sezení). Připravíme a vyzdobíme, vy jen přijdete.',
 		'navsteva'                       => 'Otevírací doba, cesta a parkování v OC Skalka. Herna je ve 3. patře, první hodina v garážích je zdarma a další vám prodloužíme na pokladně.',
 		'skolky-a-skoly'                 => 'Výlet do herny pro školky a školy z Příbrami a okolí: 70 Kč za dítě, pedagogický doprovod zdarma, všední dny dopoledne, skupiny do 25 dětí.',
 		'kontakt'                        => 'Dětský svět Skalička, OC Skalka, 3. patro, Milínská 134, Příbram. Zavolejte, napište e-mail nebo nám pošlete zprávu přímo přes formulář na webu.',

@@ -148,7 +148,7 @@ $sk_thumb = function ( $it, $size, $sizes, $eager = false ) {
 			<div class="sk-mcta-card sk-mcta-card--oslava">
 				<p class="sk-mcta-kicker">Slavíte narozeniny?</p>
 				<h2>Oslava v&nbsp;herně</h2>
-				<p>Stůl pro 8–10 dětí, vlastní salonek nebo celá herna. Připravíme a&nbsp;vyzdobíme, k&nbsp;oslavě objednáte i&nbsp;obložené mísy.</p>
+				<p>Stůl (6 nebo 10 míst k sezení), vlastní salonek nebo celá herna. Připravíme a&nbsp;vyzdobíme, k&nbsp;oslavě objednáte i&nbsp;obložené mísy.</p>
 				<a class="sk-btn" href="<?php echo esc_url( $oslavy ); ?>">Prohlédnout oslavy</a>
 			</div>
 		</div>
