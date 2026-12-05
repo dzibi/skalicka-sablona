@@ -3,7 +3,7 @@ Theme Name: Skalička
 Theme URI: https://svetskalicka.cz
 Author: Kapilsons s.r.o.
 Description: Šablona pro Dětský svět Skalička – herna s kavárnou v OC Skalka, Příbram. Semafor otevírací doby, napojení na kalendář akcí, členství a rezervace.
-Version: 1.13.5
+Version: 1.13.6
 Requires at least: 6.5
 Requires PHP: 8.1
 License: GNU General Public License v2 or later
@@ -850,3 +850,41 @@ button.sk-mthumb:hover img{transform:scale(1.07) rotate(-3deg)}
 .sk-mfoto-name{margin:14px 0 0;text-align:center;color:#fff;font-weight:800;font-size:18px}
 .sk-mfoto-x{position:absolute;top:-16px;right:-8px;z-index:1;border:0;cursor:pointer;background:var(--sk-yellow);color:var(--sk-choco);border-radius:50%;width:46px;height:46px;font:700 28px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 @media (prefers-reduced-motion:reduce){.sk-mtip-pic img,.sk-mthumb img{transition:none}}
+
+/* ===== Blok „Další lekce“ na úvodní stránce (1.13.6) ===== */
+.sk-lekce{position:relative;z-index:2;max-width:var(--sk-wrap);margin:-36px auto 36px;padding:0 16px}
+.sk-lekce-in{background:linear-gradient(135deg,#2E8B57 0%,#237548 100%);color:#fff;border-radius:32px;padding:28px 24px;display:flex;gap:28px;align-items:center;box-shadow:0 14px 34px rgba(35,117,72,.28);position:relative;overflow:hidden}
+.sk-lekce-in::before{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08)}
+.sk-lekce-nahled{margin:0 0 8px;text-align:center;font-weight:800;font-size:13px;color:var(--sk-coral);text-transform:uppercase;letter-spacing:.06em}
+.sk-lekce-datum{flex:0 0 auto;background:var(--sk-yellow);color:var(--sk-choco);border-radius:50%;width:132px;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.05;box-shadow:0 6px 0 rgba(60,50,49,.18);position:relative}
+.sk-lekce-datum b{font-size:3.4rem;line-height:1}
+.sk-lekce-datum span{font-size:15px;text-transform:lowercase}
+.sk-lekce-text{position:relative;flex:1;min-width:0}
+.sk-lekce-stitek{display:inline-block;margin:0 0 10px;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 14px;font-weight:800;font-size:15px}
+.sk-lekce h2{color:#fff;font-size:clamp(2.4rem,5.4vw,3.8rem);line-height:.95;margin:0 0 6px}
+.sk-lekce-lead{margin:0 0 14px;font-size:1.12rem;font-weight:700}
+.sk-lekce-miry{background:rgba(255,255,255,.14);border-radius:20px;padding:12px 16px;margin:0 0 16px}
+.sk-lekce-tecky{display:flex;gap:7px;margin:0 0 8px}
+.sk-tecka{width:22px;height:22px;border-radius:50%;border:2px dashed rgba(255,255,255,.55);display:block;flex:0 0 auto}
+.sk-tecka.is-min{border-color:var(--sk-yellow);border-style:solid}
+.sk-tecka.is-plna{background:var(--sk-yellow);border-color:var(--sk-yellow);border-style:solid}
+.sk-lekce-stav{margin:0;font-weight:800;font-size:16px}
+.sk-lekce-stav.is-jede{color:var(--sk-yellow)}
+.sk-lekce-btn{font-size:1.2rem;padding:17px 34px;box-shadow:0 5px 0 rgba(60,50,49,.25)}
+.sk-lekce-jemne{margin:10px 0 0;font-weight:700;font-size:15px}
+.sk-lekce-cena{margin:12px 0 0;font-size:15px}
+.sk-lekce-dalsi{margin:8px 0 0;font-size:15px}
+.sk-lekce-dalsi a,.sk-lekce a:not(.sk-btn){color:#fff;font-weight:800}
+.sk-lekce--prazdno .sk-lekce-in{display:block;text-align:center}
+@media (prefers-reduced-motion:no-preference){
+  .sk-lekce-btn{animation:sk-lekce-puls 2.6s ease-in-out infinite}
+  @keyframes sk-lekce-puls{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+}
+@media (max-width:720px){
+  .sk-lekce{margin-top:-28px}
+  .sk-lekce-in{flex-direction:column;align-items:flex-start;padding:22px 18px;gap:16px;border-radius:26px}
+  .sk-lekce-datum{width:104px;height:104px}
+  .sk-lekce-datum b{font-size:2.6rem}
+  .sk-lekce-btn{display:block;text-align:center;width:100%}
+  .sk-tecka{width:20px;height:20px}
+}

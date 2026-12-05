@@ -41,6 +41,9 @@ function skalicka_defaults() {
 		'xmas_mode'         => 'admin',
 		'xmas_banner'       => 'Vánoční otevírací doba: zavřeno 25.–27. 12. a 1. 1.',
 		'xmas_poukazy'      => '',
+		'lekce_blok'        => 'admin',
+		'lekce_prihlaseno'  => '',
+		'lekce_prihlaseno_pro' => '',
 	);
 }
 
@@ -150,6 +153,23 @@ function skalicka_sanitize( $in ) {
 			$out[ $k ] = $num >= 0 ? (string) $num : $d[ $k ];
 		} elseif ( 'xmas_mode' === $k ) {
 			$out[ $k ] = in_array( $val, array( 'off', 'admin', 'auto', 'on' ), true ) ? $val : 'admin';
+		} elseif ( 'lekce_blok' === $k ) {
+			$out[ $k ] = in_array( $val, array( 'off', 'admin', 'on' ), true ) ? $val : 'admin';
+		} elseif ( 'lekce_prihlaseno' === $k ) {
+			$out[ $k ] = '' === trim( (string) $val ) ? '' : (string) max( 0, min( 8, (int) $val ) );
+		} elseif ( 'lekce_prihlaseno_pro' === $k ) {
+			// Počet přihlášených platí jen pro termín, při kterém byl zadán (hlídá zastaralá čísla).
+			$old     = (array) get_option( 'skalicka_nastaveni', array() );
+			$old_cnt = isset( $old['lekce_prihlaseno'] ) ? (string) $old['lekce_prihlaseno'] : '';
+			$old_pro = isset( $old['lekce_prihlaseno_pro'] ) ? (string) $old['lekce_prihlaseno_pro'] : '';
+			$new_cnt = isset( $out['lekce_prihlaseno'] ) ? $out['lekce_prihlaseno'] : '';
+			if ( '' === $new_cnt ) {
+				$out[ $k ] = '';
+			} elseif ( $new_cnt !== $old_cnt || '' === $old_pro ) {
+				$out[ $k ] = function_exists( 'skalicka_lekce_pocet_pro_termin' ) ? skalicka_lekce_pocet_pro_termin() : '';
+			} else {
+				$out[ $k ] = $old_pro;
+			}
 		} elseif ( 'xmas_poukazy' === $k ) {
 			$out[ $k ] = $val ? '1' : '';
 		} elseif ( 'address' === $k ) {
@@ -244,6 +264,28 @@ function skalicka_settings_page() {
 				<tr>
 					<th scope="row">Dárkové poukazy</th>
 					<td><label><input type="checkbox" name="skalicka_nastaveni[xmas_poukazy]" value="1" <?php checked( $o['xmas_poukazy'], '1' ); ?>> Ukázat u adventního kalendáře větu „Dárkové poukazy jsou k dostání v herně.“</label></td>
+				</tr>
+			</table>
+			<h2>Blok Lekce na úvodní stránce</h2>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><label for="sk-lekce_blok">Zobrazení bloku</label></th>
+					<td>
+						<select id="sk-lekce_blok" name="skalicka_nastaveni[lekce_blok]">
+							<option value="off" <?php selected( $o['lekce_blok'], 'off' ); ?>>Vypnuto</option>
+							<option value="admin" <?php selected( $o['lekce_blok'], 'admin' ); ?>>Jen pro správce (náhled)</option>
+							<option value="on" <?php selected( $o['lekce_blok'], 'on' ); ?>>Pro všechny</option>
+						</select>
+						<p class="description">Velký blok „Další lekce“ hned pod hlavní sekcí. Termín bere z kalendáře (kategorie Pohybovky).</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="sk-lekce_prihlaseno">Přihlášeno dětí</label></th>
+					<td>
+						<input id="sk-lekce_prihlaseno" type="number" min="0" max="8" class="small-text" name="skalicka_nastaveni[lekce_prihlaseno]" value="<?php echo esc_attr( $o['lekce_prihlaseno'] ); ?>">
+						<p class="description">Počet z Reenia pro nejbližší lekci. Prázdné = ukazatel jen s větou „Koná se od 4 dětí“. Platí jen pro tuto lekci: po jejím konání se číslo samo přestane ukazovat. Číslo vždy znovu přepište.</p>
+						<input type="hidden" name="skalicka_nastaveni[lekce_prihlaseno_pro]" value="">
+					</td>
 				</tr>
 			</table>
 			<h2>Počítadlo kilometrů</h2>

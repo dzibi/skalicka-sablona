@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SKALICKA_VERSION', '1.13.5' );
+define( 'SKALICKA_VERSION', '1.13.6' );
 
 require_once __DIR__ . '/inc/settings.php';
 require_once __DIR__ . '/inc/events.php';
@@ -26,6 +26,7 @@ require_once __DIR__ . '/inc/aktualizace.php';
 require_once __DIR__ . '/inc/menu.php';
 require_once __DIR__ . '/inc/loader.php';
 require_once __DIR__ . '/inc/vanoce.php';
+require_once __DIR__ . '/inc/lekce-blok.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );

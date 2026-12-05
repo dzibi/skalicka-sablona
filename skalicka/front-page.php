@@ -14,8 +14,9 @@ $front    = $front_id ? get_post( $front_id ) : get_page_by_path( 'domu' );
 		$post = $front; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 		setup_postdata( $post );
 		$sk_advent = skalicka_xmas_advent_html();
-		if ( '' !== $sk_advent ) {
-			// Vánoce: adventní kalendář hned za úvodní sekci (hero).
+		$sk_lekce  = skalicka_lekce_blok_html();
+		if ( '' !== $sk_advent || '' !== $sk_lekce ) {
+			// Za úvodní sekcí (hero): velký blok Lekce, pak (ve Vánocích) adventní kalendář.
 			$sk_blocks = parse_blocks( $front->post_content );
 			$sk_cut    = 0;
 			foreach ( $sk_blocks as $sk_i => $sk_b ) {
@@ -26,6 +27,7 @@ $front    = $front_id ? get_post( $front_id ) : get_page_by_path( 'domu' );
 				}
 			}
 			echo apply_filters( 'the_content', serialize_blocks( array_slice( $sk_blocks, 0, $sk_cut ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+			echo $sk_lekce; // phpcs:ignore WordPress.Security.EscapeOutput
 			echo $sk_advent; // phpcs:ignore WordPress.Security.EscapeOutput
 			echo apply_filters( 'the_content', serialize_blocks( array_slice( $sk_blocks, $sk_cut ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 		} else {
