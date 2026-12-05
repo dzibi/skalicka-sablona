@@ -3,7 +3,7 @@ Theme Name: Skalička
 Theme URI: https://svetskalicka.cz
 Author: Kapilsons s.r.o.
 Description: Šablona pro Dětský svět Skalička – herna s kavárnou v OC Skalka, Příbram. Semafor otevírací doby, napojení na kalendář akcí, členství a rezervace.
-Version: 1.13.7
+Version: 1.13.8
 Requires at least: 6.5
 Requires PHP: 8.1
 License: GNU General Public License v2 or later
@@ -900,3 +900,34 @@ button.sk-mthumb:hover img{transform:scale(1.07) rotate(-3deg)}
 .sk-lekce-karta-x{position:absolute;top:6px;right:8px;width:30px;height:30px;border:0;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer;border-radius:50%}
 @media (prefers-reduced-motion:no-preference){.sk-lekce-karta:not([hidden]){animation:sk-karta-in .35s ease-out}@keyframes sk-karta-in{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}}
 @media (max-width:900px){.sk-lekce-karta{bottom:calc(78px + env(safe-area-inset-bottom));right:10px;width:210px}}
+
+/* Hlídání dětí: karta se dvěma řádky + stránka (1.13.8) */
+.sk-lekce-karta{width:250px}
+.sk-karta-radek+.sk-karta-radek{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.35)}
+.sk-lekce-karta .sk-btn--svetla{padding:9px 18px;font-size:15px}
+@media (max-width:900px){.sk-lekce-karta{width:230px}}
+.sk-hl{max-width:900px;margin:0 auto;padding:0 16px 40px}
+.sk-hl h2{font-size:clamp(2rem,4.6vw,2.8rem);margin:0 0 .35em}
+.sk-hl section{margin:0 0 32px}
+.sk-hl-hero{background:var(--sk-blue);border-radius:28px;padding:28px 24px}
+.sk-hl-lead{font-size:1.15rem;font-weight:600;margin:0 0 18px}
+.sk-hl-fakta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sk-hl-fakta li{background:#fff;border-radius:18px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;line-height:1.15}
+.sk-hl-fakta b{font-family:var(--sk-hand);font-size:2.2rem;font-weight:400;line-height:1}
+.sk-hl-fakta span{font-size:13px;font-weight:700}
+.sk-hl-seznam{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:12px}
+.sk-hl-termin{background:var(--sk-cream);border-radius:22px;padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.sk-hl-datum{background:var(--sk-yellow);border-radius:16px;min-width:76px;padding:10px 0;display:flex;flex-direction:column;align-items:center;font-weight:800;line-height:1.1}
+.sk-hl-datum b{font-size:34px}
+.sk-hl-datum span{font-size:13px}
+.sk-hl-termin-t{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px}
+.sk-hl-termin-t span{font-size:15px}
+.sk-hl-brzy{font-weight:800;color:var(--sk-caramel)}
+.sk-hl-jemne{font-size:15px;margin:6px 0 0}
+.sk-hl-kroky{padding-left:0;list-style:none;counter-reset:k;display:flex;flex-direction:column;gap:12px;margin:0}
+.sk-hl-kroky li{counter-increment:k;background:var(--sk-cream);border-radius:20px;padding:14px 16px 14px 64px;position:relative}
+.sk-hl-kroky li::before{content:counter(k);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--sk-yellow);font-weight:800;display:flex;align-items:center;justify-content:center}
+.sk-hl-podm ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.sk-hl-cena{background:var(--sk-yellow);border-radius:24px;padding:18px 22px;font-size:1.1rem}
+.sk-hl-cena p{margin:0}
+@media (max-width:720px){.sk-hl-fakta{grid-template-columns:repeat(2,1fr)}.sk-hl-hero{padding:22px 16px}}

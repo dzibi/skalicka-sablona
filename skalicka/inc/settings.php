@@ -44,6 +44,9 @@ function skalicka_defaults() {
 		'lekce_blok'        => 'admin',
 		'lekce_prihlaseno'  => '',
 		'lekce_prihlaseno_pro' => '',
+		'hlidani_blok'      => 'admin',
+		'url_res_hlidani'   => '',
+		'hlidani_terminy'   => "2026-12-09 09:00-11:00\n2026-12-14 09:00-11:00",
 	);
 }
 
@@ -153,6 +156,10 @@ function skalicka_sanitize( $in ) {
 			$out[ $k ] = $num >= 0 ? (string) $num : $d[ $k ];
 		} elseif ( 'xmas_mode' === $k ) {
 			$out[ $k ] = in_array( $val, array( 'off', 'admin', 'auto', 'on' ), true ) ? $val : 'admin';
+		} elseif ( 'hlidani_blok' === $k ) {
+			$out[ $k ] = in_array( $val, array( 'off', 'admin', 'on' ), true ) ? $val : 'admin';
+		} elseif ( 'hlidani_terminy' === $k ) {
+			$out[ $k ] = sanitize_textarea_field( $val );
 		} elseif ( 'lekce_blok' === $k ) {
 			$out[ $k ] = in_array( $val, array( 'off', 'admin', 'on' ), true ) ? $val : 'admin';
 		} elseif ( 'lekce_prihlaseno' === $k ) {
@@ -286,6 +293,31 @@ function skalicka_settings_page() {
 						<p class="description">Počet z Reenia pro nejbližší lekci. Prázdné = ukazatel jen s větou „Koná se od 4 dětí“. Platí jen pro tuto lekci: po jejím konání se číslo samo přestane ukazovat. Číslo vždy znovu přepište.</p>
 						<input type="hidden" name="skalicka_nastaveni[lekce_prihlaseno_pro]" value="">
 					</td>
+				</tr>
+			</table>
+			<h2>Hlídání dětí (pilot)</h2>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><label for="sk-hlidani_blok">Zobrazení</label></th>
+					<td>
+						<select id="sk-hlidani_blok" name="skalicka_nastaveni[hlidani_blok]">
+							<option value="off" <?php selected( $o['hlidani_blok'], 'off' ); ?>>Vypnuto</option>
+							<option value="admin" <?php selected( $o['hlidani_blok'], 'admin' ); ?>>Jen pro správce (náhled)</option>
+							<option value="on" <?php selected( $o['hlidani_blok'], 'on' ); ?>>Pro všechny</option>
+						</select>
+						<p class="description">Ovládá sekci Hlídání v plovoucí kartě. Stránku /hlidani/ zveřejníte nebo skryjete v seznamu stránek (Soukromá / Zveřejněná).</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="sk-hlidani_terminy">Termíny</label></th>
+					<td>
+						<textarea id="sk-hlidani_terminy" class="large-text" rows="4" name="skalicka_nastaveni[hlidani_terminy]"><?php echo esc_textarea( $o['hlidani_terminy'] ); ?></textarea>
+						<p class="description">Jeden termín na řádek, tvar <code>2026-12-14 09:00-11:00</code>. Uplynulé termíny se samy skryjí. Rezervovat jde do 1 dne před začátkem.</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="sk-url_res_hlidani">Odkaz na rezervaci (Reenio)</label></th>
+					<td><input id="sk-url_res_hlidani" type="url" class="large-text" name="skalicka_nastaveni[url_res_hlidani]" value="<?php echo esc_attr( $o['url_res_hlidani'] ); ?>"></td>
 				</tr>
 			</table>
 			<h2>Počítadlo kilometrů</h2>

@@ -167,28 +167,50 @@ function skalicka_lekce_blok_html() {
 	return (string) ob_get_clean();
 }
 
-/** Malá plovoucí karta „Další lekce – Rezervovat“ (zavíratelná, nikdy přes celou obrazovku). */
+/** Malá plovoucí karta: Pohybovky a (pilot) Hlídání pod sebou. Zavíratelná, nikdy přes celou obrazovku. */
 add_action( 'wp_footer', function () {
-	if ( is_admin() || is_page( 'lekce' ) || 'off' === skalicka_lekce_mode() ) {
+	if ( is_admin() || is_page( 'lekce' ) ) {
 		return;
 	}
-	$main = skalicka_lekce_terminy()[0];
-	if ( ! $main ) {
+	$main  = 'off' === skalicka_lekce_mode() ? null : skalicka_lekce_terminy()[0];
+	if ( $main ) {
+		$pro   = trim( (string) skalicka_opt( 'lekce_prihlaseno' ) );
+		$znamo = '' !== $pro && (string) skalicka_opt( 'lekce_prihlaseno_pro' ) === $main['start']->format( 'Y-m-d' );
+		if ( $znamo && (int) $pro >= SKALICKA_LEKCE_MAX ) {
+			$main = null; // plno
+		}
+	}
+	$hl_mode = function_exists( 'skalicka_hlidani_mode' ) ? skalicka_hlidani_mode() : 'off';
+	$hl      = ( 'off' !== $hl_mode && ! is_page( 'hlidani' ) ) ? skalicka_hlidani_otevrene() : array();
+	if ( ! $main && ! $hl ) {
 		return;
 	}
-	$pro   = trim( (string) skalicka_opt( 'lekce_prihlaseno' ) );
-	$znamo = '' !== $pro && (string) skalicka_opt( 'lekce_prihlaseno_pro' ) === $main['start']->format( 'Y-m-d' );
-	if ( $znamo && (int) $pro >= SKALICKA_LEKCE_MAX ) {
-		return; // plno
-	}
-	$start = $main['start'];
-	$key   = $start->format( 'Y-m-d' );
+	$key = ( $main ? $main['start']->format( 'Y-m-d' ) : '-' ) . '_' . ( $hl ? $hl[0]['start']->format( 'Y-m-d' ) : '-' );
 	?>
-	<aside class="sk-lekce-karta" id="sk-lekce-karta" data-klic="<?php echo esc_attr( $key ); ?>" hidden aria-label="Další lekce Pohybovky">
+	<aside class="sk-lekce-karta" id="sk-lekce-karta" data-klic="<?php echo esc_attr( $key ); ?>" hidden aria-label="Další lekce a hlídání">
 		<button type="button" class="sk-lekce-karta-x" aria-label="Zavřít">×</button>
-		<p class="sk-lekce-karta-t"><strong>Pohybovky</strong> <?php echo esc_html( skalicka_weekday_short( $start ) . ' ' . $start->format( 'j. n.' ) . ' v ' . skalicka_time( $start ) ); ?></p>
-		<p class="sk-lekce-karta-s">Platíte až na místě</p>
-		<a class="sk-btn sk-btn--zluta" href="<?php echo esc_url( skalicka_link( 'pohybovky' ) ); ?>">Rezervovat</a>
+		<?php if ( $main ) : $start = $main['start']; ?>
+			<div class="sk-karta-radek">
+				<p class="sk-lekce-karta-t"><strong>Pohybovky</strong> <?php echo esc_html( skalicka_weekday_short( $start ) . ' ' . $start->format( 'j. n.' ) . ' v ' . skalicka_time( $start ) ); ?></p>
+				<p class="sk-lekce-karta-s">Platíte až na místě</p>
+				<a class="sk-btn sk-btn--zluta" href="<?php echo esc_url( skalicka_link( 'pohybovky' ) ); ?>">Rezervovat</a>
+			</div>
+		<?php endif; ?>
+		<?php if ( $hl ) : ?>
+			<div class="sk-karta-radek sk-karta-hl">
+				<p class="sk-lekce-karta-t"><strong>Hlídání dětí</strong>
+					<?php
+					$kus = array();
+					foreach ( array_slice( $hl, 0, 2 ) as $t ) {
+						$kus[] = skalicka_weekday_short( $t['start'] ) . ' ' . $t['start']->format( 'j. n.' );
+					}
+					echo esc_html( implode( ' a ', $kus ) . ', ' . skalicka_time( $hl[0]['start'] ) . '–' . skalicka_time( $hl[0]['end'] ) );
+					?>
+				</p>
+				<p class="sk-lekce-karta-s">Dvě hodiny jen pro sebe · 290 Kč<?php echo 'preview' === $hl_mode ? ' · náhled' : ''; ?></p>
+				<a class="sk-btn sk-btn--svetla" href="<?php echo esc_url( get_permalink( get_page_by_path( 'hlidani' ) ) ?: home_url( '/hlidani/' ) ); ?>">Více a rezervace</a>
+			</div>
+		<?php endif; ?>
 	</aside>
 	<script>
 	(function(){
