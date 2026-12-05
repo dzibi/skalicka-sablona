@@ -1,5 +1,5 @@
 {
-  "version": "1.13.5",
-  "zip": "dist/skalicka-sablona-1.13.5.zip",
-  "notes": "Oslavy: počítáme místa k sezení, ne děti"
+  "version": "1.13.6",
+  "zip": "dist/skalicka-sablona-1.13.6.zip",
+  "notes": "Blok Další lekce na úvodní stránce (zatím jen pro správce)"
 }
