@@ -1,5 +1,5 @@
 {
-  "version": "1.13.8",
-  "zip": "dist/skalicka-sablona-1.13.8.zip",
-  "notes": "Hlídání dětí (pilot): stránka a sekce v plovoucí kartě, jen pro správce"
+  "version": "1.13.9",
+  "zip": "dist/skalicka-sablona-1.13.9.zip",
+  "notes": "Hlídání: použití (nákup v OC, fitko v budově, vyřizování ve městě)"
 }
