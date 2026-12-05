@@ -85,7 +85,7 @@ add_shortcode( 'skalicka_hlidani', function () {
 
 		<section class="sk-hl-hero">
 			<h2>Dvě hodiny jen pro sebe</h2>
-			<p class="sk-hl-lead">Dítě nám předáte v herně a vy máte čas na nákup v OC Skalka, kávu nebo klidnou procházku. Dítě si mezitím hraje a o program se stará naše zaměstnankyně, která u nás vede kroužky a studuje pedagogiku.</p>
+			<p class="sk-hl-lead">Dítě nám předáte v herně a vy máte dvě hodiny na sebe. Nakoupíte v OC Skalka, vyřídíte věci ve městě, zacvičíte si ve fitku hned v budově, nebo si jen v klidu dáte kávu. Dítě si mezitím hraje a o program se stará naše zaměstnankyně, která u nás vede kroužky a studuje pedagogiku.</p>
 			<ul class="sk-hl-fakta">
 				<li><b>3+</b><span>let věku</span></li>
 				<li><b><?php echo (int) $max; ?></b><span>děti nejvýš</span></li>

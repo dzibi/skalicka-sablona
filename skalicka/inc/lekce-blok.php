@@ -207,7 +207,7 @@ add_action( 'wp_footer', function () {
 					echo esc_html( implode( ' a ', $kus ) . ', ' . skalicka_time( $hl[0]['start'] ) . '–' . skalicka_time( $hl[0]['end'] ) );
 					?>
 				</p>
-				<p class="sk-lekce-karta-s">Dvě hodiny jen pro sebe · 290 Kč<?php echo 'preview' === $hl_mode ? ' · náhled' : ''; ?></p>
+				<p class="sk-lekce-karta-s">Nákup, fitko nebo vyřizování ve městě · 290 Kč<?php echo 'preview' === $hl_mode ? ' · náhled' : ''; ?></p>
 				<a class="sk-btn sk-btn--svetla" href="<?php echo esc_url( get_permalink( get_page_by_path( 'hlidani' ) ) ?: home_url( '/hlidani/' ) ); ?>">Více a rezervace</a>
 			</div>
 		<?php endif; ?>
