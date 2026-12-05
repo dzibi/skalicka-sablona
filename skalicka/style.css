@@ -3,7 +3,7 @@ Theme Name: Skalička
 Theme URI: https://svetskalicka.cz
 Author: Kapilsons s.r.o.
 Description: Šablona pro Dětský svět Skalička – herna s kavárnou v OC Skalka, Příbram. Semafor otevírací doby, napojení na kalendář akcí, členství a rezervace.
-Version: 1.13.6
+Version: 1.13.7
 Requires at least: 6.5
 Requires PHP: 8.1
 License: GNU General Public License v2 or later
@@ -888,3 +888,15 @@ button.sk-mthumb:hover img{transform:scale(1.07) rotate(-3deg)}
   .sk-lekce-btn{display:block;text-align:center;width:100%}
   .sk-tecka{width:20px;height:20px}
 }
+
+/* Plovoucí karta Lekce (1.13.7) */
+.sk-lekce-karta{position:fixed;right:14px;bottom:14px;z-index:900;width:230px;background:#2E8B57;color:#fff;border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 28px rgba(35,117,72,.4);border:2px solid rgba(255,255,255,.35)}
+.sk-lekce-karta[hidden]{display:none}
+.sk-lekce-karta p{margin:0}
+.sk-lekce-karta-t{font-size:15px;line-height:1.25;padding-right:22px}
+.sk-lekce-karta-t strong{font-family:var(--sk-hand);font-size:1.7rem;font-weight:400;text-transform:uppercase;display:block;line-height:1}
+.sk-lekce-karta-s{font-size:13px;margin:4px 0 10px!important;opacity:.95}
+.sk-lekce-karta .sk-btn{padding:10px 20px;font-size:16px}
+.sk-lekce-karta-x{position:absolute;top:6px;right:8px;width:30px;height:30px;border:0;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer;border-radius:50%}
+@media (prefers-reduced-motion:no-preference){.sk-lekce-karta:not([hidden]){animation:sk-karta-in .35s ease-out}@keyframes sk-karta-in{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}}
+@media (max-width:900px){.sk-lekce-karta{bottom:calc(78px + env(safe-area-inset-bottom));right:10px;width:210px}}

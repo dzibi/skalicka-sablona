@@ -166,3 +166,53 @@ function skalicka_lekce_blok_html() {
 	<?php
 	return (string) ob_get_clean();
 }
+
+/** Malá plovoucí karta „Další lekce – Rezervovat“ (zavíratelná, nikdy přes celou obrazovku). */
+add_action( 'wp_footer', function () {
+	if ( is_admin() || is_page( 'lekce' ) || 'off' === skalicka_lekce_mode() ) {
+		return;
+	}
+	$main = skalicka_lekce_terminy()[0];
+	if ( ! $main ) {
+		return;
+	}
+	$pro   = trim( (string) skalicka_opt( 'lekce_prihlaseno' ) );
+	$znamo = '' !== $pro && (string) skalicka_opt( 'lekce_prihlaseno_pro' ) === $main['start']->format( 'Y-m-d' );
+	if ( $znamo && (int) $pro >= SKALICKA_LEKCE_MAX ) {
+		return; // plno
+	}
+	$start = $main['start'];
+	$key   = $start->format( 'Y-m-d' );
+	?>
+	<aside class="sk-lekce-karta" id="sk-lekce-karta" data-klic="<?php echo esc_attr( $key ); ?>" hidden aria-label="Další lekce Pohybovky">
+		<button type="button" class="sk-lekce-karta-x" aria-label="Zavřít">×</button>
+		<p class="sk-lekce-karta-t"><strong>Pohybovky</strong> <?php echo esc_html( skalicka_weekday_short( $start ) . ' ' . $start->format( 'j. n.' ) . ' v ' . skalicka_time( $start ) ); ?></p>
+		<p class="sk-lekce-karta-s">Platíte až na místě</p>
+		<a class="sk-btn sk-btn--zluta" href="<?php echo esc_url( skalicka_link( 'pohybovky' ) ); ?>">Rezervovat</a>
+	</aside>
+	<script>
+	(function(){
+		var k=document.getElementById('sk-lekce-karta'); if(!k){return;}
+		var id='sk-lekce-karta-'+k.getAttribute('data-klic');
+		try{ var t=parseInt(localStorage.getItem(id)||'0',10); if(t && Date.now()-t<3*864e5){return;} }catch(e){}
+		var blok=document.getElementById('lekce'), vidi=false, ukazano=false, zavreno=false;
+		function uprav(){
+			var cookie=document.querySelector('.sk-cookie');
+			var ma=ukazano && !zavreno && !vidi && !cookie;
+			k.hidden=!ma;
+		}
+		k.querySelector('.sk-lekce-karta-x').addEventListener('click',function(){
+			zavreno=true; uprav();
+			try{ localStorage.setItem(id,String(Date.now())); }catch(e){}
+		});
+		if(blok && 'IntersectionObserver' in window){
+			new IntersectionObserver(function(e){ vidi=e[0].isIntersecting; uprav(); }).observe(blok);
+		}
+		var spust=function(){ ukazano=true; uprav(); };
+		setTimeout(spust,8000);
+		window.addEventListener('scroll',function s(){ if(window.scrollY>300){ window.removeEventListener('scroll',s); spust(); } },{passive:true});
+		setInterval(uprav,1500);
+	})();
+	</script>
+	<?php
+}, 30 );
