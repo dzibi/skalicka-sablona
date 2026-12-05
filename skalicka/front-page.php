@@ -14,7 +14,7 @@ $front    = $front_id ? get_post( $front_id ) : get_page_by_path( 'domu' );
 		$post = $front; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 		setup_postdata( $post );
 		$sk_advent = skalicka_xmas_advent_html();
-		$sk_lekce  = skalicka_lekce_blok_html();
+		$sk_lekce  = skalicka_lekce_blok_html() . ( function_exists( 'skalicka_hlidani_uvod_html' ) ? skalicka_hlidani_uvod_html() : '' );
 		if ( '' !== $sk_advent || '' !== $sk_lekce ) {
 			// Za úvodní sekcí (hero): velký blok Lekce, pak (ve Vánocích) adventní kalendář.
 			$sk_blocks = parse_blocks( $front->post_content );

@@ -62,6 +62,57 @@ function skalicka_hlidani_otevrene() {
 	} ) );
 }
 
+/** Režim lákadla na úvodní stránce: off | preview | on. */
+function skalicka_hlidani_uvod_mode() {
+	$m = (string) skalicka_opt( 'hlidani_uvod' );
+	if ( 'on' === $m ) {
+		return 'on';
+	}
+	if ( 'admin' === $m && current_user_can( 'manage_options' ) ) {
+		return 'preview';
+	}
+	return 'off';
+}
+
+/** Pruh Hlídání na úvodní stránce (pod blokem Lekce). */
+function skalicka_hlidani_uvod_html() {
+	$mode = skalicka_hlidani_uvod_mode();
+	if ( 'off' === $mode ) {
+		return '';
+	}
+	$hl = skalicka_hlidani_otevrene();
+	if ( ! $hl ) {
+		return '';
+	}
+	$kus = array();
+	foreach ( array_slice( $hl, 0, 2 ) as $t ) {
+		$kus[] = skalicka_lekce_den_nom( $t['start'] ) . ' ' . $t['start']->format( 'j. n.' );
+	}
+	$page = get_page_by_path( 'hlidani' );
+	$url  = $page ? get_permalink( $page ) : home_url( '/hlidani/' );
+	ob_start();
+	?>
+	<section class="sk-hlu" id="hlidani-uvod" aria-labelledby="sk-hlu-h">
+		<?php if ( 'preview' === $mode ) : ?><p class="sk-lekce-nahled">Náhled – vidí jen správce</p><?php endif; ?>
+		<div class="sk-hlu-in">
+			<div class="sk-hlu-text">
+				<p class="sk-hlu-stitek">Novinka · <?php echo esc_html( implode( ' a ', $kus ) . ', ' . skalicka_time( $hl[0]['start'] ) . '–' . skalicka_time( $hl[0]['end'] ) ); ?></p>
+				<h2 id="sk-hlu-h">Dvě hodiny jen pro sebe</h2>
+				<p class="sk-hlu-lead">Nakoupíte v OC, zacvičíte si ve fitku hned v budově nebo vyřídíte věci ve městě. Dítě si u nás hraje a hlídá ho naše zaměstnankyně.</p>
+				<ul class="sk-hlu-fakta">
+					<li>od 3 let</li>
+					<li>nejvýš 4 děti</li>
+					<li><strong>290 Kč</strong> za 2 hodiny včetně herny</li>
+				</ul>
+				<a class="sk-btn sk-hlu-btn" href="<?php echo esc_url( $url ); ?>">Více a rezervace</a>
+				<p class="sk-hlu-jemne">Platíte až na místě. Zkušební provoz.</p>
+			</div>
+		</div>
+	</section>
+	<?php
+	return (string) ob_get_clean();
+}
+
 function skalicka_hlidani_url() {
 	return (string) skalicka_opt( 'url_res_hlidani' );
 }

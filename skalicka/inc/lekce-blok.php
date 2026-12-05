@@ -208,7 +208,7 @@ add_action( 'wp_footer', function () {
 					?>
 				</p>
 				<p class="sk-lekce-karta-s">Nákup, fitko nebo vyřizování ve městě · 290 Kč<?php echo 'preview' === $hl_mode ? ' · náhled' : ''; ?></p>
-				<a class="sk-btn sk-btn--svetla" href="<?php echo esc_url( get_permalink( get_page_by_path( 'hlidani' ) ) ?: home_url( '/hlidani/' ) ); ?>">Více a rezervace</a>
+				<a class="sk-btn sk-btn--zluta" href="<?php echo esc_url( get_permalink( get_page_by_path( 'hlidani' ) ) ?: home_url( '/hlidani/' ) ); ?>">Více a rezervace</a>
 			</div>
 		<?php endif; ?>
 	</aside>

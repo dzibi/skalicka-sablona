@@ -45,6 +45,7 @@ function skalicka_defaults() {
 		'lekce_prihlaseno'  => '',
 		'lekce_prihlaseno_pro' => '',
 		'hlidani_blok'      => 'admin',
+		'hlidani_uvod'      => 'admin',
 		'url_res_hlidani'   => '',
 		'hlidani_terminy'   => "2026-12-09 09:00-11:00\n2026-12-14 09:00-11:00",
 	);
@@ -156,7 +157,7 @@ function skalicka_sanitize( $in ) {
 			$out[ $k ] = $num >= 0 ? (string) $num : $d[ $k ];
 		} elseif ( 'xmas_mode' === $k ) {
 			$out[ $k ] = in_array( $val, array( 'off', 'admin', 'auto', 'on' ), true ) ? $val : 'admin';
-		} elseif ( 'hlidani_blok' === $k ) {
+		} elseif ( 'hlidani_blok' === $k || 'hlidani_uvod' === $k ) {
 			$out[ $k ] = in_array( $val, array( 'off', 'admin', 'on' ), true ) ? $val : 'admin';
 		} elseif ( 'hlidani_terminy' === $k ) {
 			$out[ $k ] = sanitize_textarea_field( $val );
@@ -306,6 +307,17 @@ function skalicka_settings_page() {
 							<option value="on" <?php selected( $o['hlidani_blok'], 'on' ); ?>>Pro všechny</option>
 						</select>
 						<p class="description">Ovládá sekci Hlídání v plovoucí kartě. Stránku /hlidani/ zveřejníte nebo skryjete v seznamu stránek (Soukromá / Zveřejněná).</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="sk-hlidani_uvod">Lákadlo na úvodní stránce</label></th>
+					<td>
+						<select id="sk-hlidani_uvod" name="skalicka_nastaveni[hlidani_uvod]">
+							<option value="off" <?php selected( $o['hlidani_uvod'], 'off' ); ?>>Vypnuto</option>
+							<option value="admin" <?php selected( $o['hlidani_uvod'], 'admin' ); ?>>Jen pro správce (náhled)</option>
+							<option value="on" <?php selected( $o['hlidani_uvod'], 'on' ); ?>>Pro všechny</option>
+						</select>
+						<p class="description">Větší pruh o hlídání pod blokem Lekce na úvodní stránce. Ukáže se jen když je nějaký termín k rezervaci.</p>
 					</td>
 				</tr>
 				<tr>
