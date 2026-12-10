@@ -1,5 +1,5 @@
 {
-  "version": "1.13.10",
-  "zip": "dist/skalicka-sablona-1.13.10.zip",
-  "notes": "Hlídání: lákadlo na úvodní stránce (jen správce) a žluté tlačítko v kartě"
+  "version": "1.13.11",
+  "zip": "dist/skalicka-sablona-1.13.11.zip",
+  "notes": "Čitelnost pro roboty: mezery mezi prvky v menu Rezervovat, hlídání a datumových štítcích"
 }
