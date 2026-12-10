@@ -138,10 +138,10 @@ add_shortcode( 'skalicka_hlidani', function () {
 			<h2>Dvě hodiny jen pro sebe</h2>
 			<p class="sk-hl-lead">Dítě nám předáte v herně a vy máte dvě hodiny na sebe. Nakoupíte v OC Skalka, vyřídíte věci ve městě, zacvičíte si ve fitku hned v budově, nebo si jen v klidu dáte kávu. Dítě si mezitím hraje a o program se stará naše zaměstnankyně, která u nás vede kroužky a studuje pedagogiku.</p>
 			<ul class="sk-hl-fakta">
-				<li><b>3+</b><span>let věku</span></li>
-				<li><b><?php echo (int) $max; ?></b><span>děti nejvýš</span></li>
-				<li><b>2 h</b><span>hlídání</span></li>
-				<li><b>290 Kč</b><span>včetně vstupu do herny</span></li>
+				<li><b>3+</b> <span>let věku</span></li>
+				<li><b><?php echo (int) $max; ?></b> <span>děti nejvýš</span></li>
+				<li><b>2 h</b> <span>hlídání</span></li>
+				<li><b>290 Kč</b> <span>včetně vstupu do herny</span></li>
 			</ul>
 		</section>
 
@@ -153,7 +153,7 @@ add_shortcode( 'skalicka_hlidani', function () {
 				<ul class="sk-hl-seznam">
 				<?php foreach ( $terminy as $t ) : ?>
 					<li class="sk-hl-termin">
-						<div class="sk-hl-datum" aria-hidden="true"><span><?php echo esc_html( skalicka_weekday_short( $t['start'] ) ); ?></span><b><?php echo esc_html( $t['start']->format( 'j' ) ); ?></b><span><?php echo esc_html( skalicka_month_gen( $t['start']->format( 'n' ) ) ); ?></span></div>
+						<div class="sk-hl-datum" aria-hidden="true"><span><?php echo esc_html( skalicka_weekday_short( $t['start'] ) ); ?></span> <b><?php echo esc_html( $t['start']->format( 'j' ) ); ?></b> <span><?php echo esc_html( skalicka_month_gen( $t['start']->format( 'n' ) ) ); ?></span></div>
 						<div class="sk-hl-termin-t">
 							<strong><?php echo esc_html( skalicka_hlidani_termin_txt( $t ) ); ?></strong>
 							<span><?php echo $t['open'] ? esc_html( 'Rezervovat jde do ' . skalicka_lekce_den_gen( $t['close'] ) . ' ' . skalicka_time( $t['close'] ) . '.' ) : 'Rezervace na tento termín je už zavřená.'; ?></span>

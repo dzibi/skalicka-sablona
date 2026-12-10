@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SKALICKA_VERSION', '1.13.10' );
+define( 'SKALICKA_VERSION', '1.13.11' );
 
 require_once __DIR__ . '/inc/settings.php';
 require_once __DIR__ . '/inc/events.php';
@@ -131,8 +131,8 @@ function skalicka_reservation_menu() {
 	$oslavy = skalicka_link( 'oslavy' );
 	?>
 	<div class="sk-rez-menu">
-		<a href="<?php echo esc_url( $poh ); ?>">Pohybovky<small>lekce pro 3–6 let, platíte na místě</small></a>
-		<a href="<?php echo esc_url( $oslavy ); ?>">Oslava<small>stůl, salonek nebo celá herna</small></a>
+		<a href="<?php echo esc_url( $poh ); ?>">Pohybovky <small>lekce pro 3–6 let, platíte na místě</small></a>
+		<a href="<?php echo esc_url( $oslavy ); ?>">Oslava <small>stůl, salonek nebo celá herna</small></a>
 	</div>
 	<?php
 }

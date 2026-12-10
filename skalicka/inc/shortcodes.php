@@ -153,7 +153,7 @@ add_shortcode( 'skalicka_tyden', function () {
 				$time      = $e['allday'] ? 'celý den' : skalicka_time( $e['start'] ) . '–' . skalicka_time( $e['end'] );
 				$live      = skalicka_live( $e, $now );
 				$html     .= '<li class="' . $cls . ( $is_today ? ' is-dnes' : '' ) . $live[1] . '"' . $live[0] . '>'
-					. '<span class="sk-tyden-den"><b>' . esc_html( skalicka_weekday_short( $e['start'] ) ) . '</b>' . esc_html( $e['start']->format( 'j. n.' ) ) . '</span>'
+					. '<span class="sk-tyden-den"><b>' . esc_html( skalicka_weekday_short( $e['start'] ) ) . '</b> ' . esc_html( $e['start']->format( 'j. n.' ) ) . '</span>'
 					. '<span class="sk-tyden-co"><strong>' . esc_html( ( $is_closed ? 'Zavřeno: ' : '' ) . $e['title'] ) . '</strong>'
 					. '<span class="sk-jen-pred">' . esc_html( $time ) . ( $is_today ? ' · dnes' : '' ) . '</span>'
 					. ( $e['allday'] ? '' : '<span class="sk-jen-ted"><b>Teď probíhá</b>, do&nbsp;' . esc_html( skalicka_time( $e['end'] ) ) . '</span>' ) . '</span>'
@@ -178,7 +178,7 @@ add_shortcode( 'skalicka_pohybovky', function ( $atts ) {
 	foreach ( $events as $e ) {
 		$live  = skalicka_live( $e, new DateTimeImmutable( 'now', wp_timezone() ) );
 		$html .= '<article class="sk-event' . $live[1] . '"' . $live[0] . '>';
-		$html .= '<div class="sk-date"><span>' . esc_html( skalicka_weekday_short( $e['start'] ) ) . '</span><b>' . esc_html( $e['start']->format( 'j' ) ) . '</b><span>' . esc_html( skalicka_month_gen( $e['start']->format( 'n' ) ) ) . '</span></div>';
+		$html .= '<div class="sk-date"><span>' . esc_html( skalicka_weekday_short( $e['start'] ) ) . '</span> <b>' . esc_html( $e['start']->format( 'j' ) ) . '</b> <span>' . esc_html( skalicka_month_gen( $e['start']->format( 'n' ) ) ) . '</span></div>';
 		$html .= '<div><h3>' . esc_html( $e['title'] ) . '</h3>';
 		$html .= '<p>' . esc_html( skalicka_time( $e['start'] ) ) . ' · 3–6 let · platíte na místě, členové zdarma</p>';
 		$html .= '<div class="sk-event-links"><a class="sk-jen-pred" href="' . esc_url( skalicka_link( 'pohybovky' ) ) . '">Rezervovat</a><span class="sk-jen-ted sk-event-ted">Teď probíhá, do&nbsp;' . esc_html( skalicka_time( $e['end'] ) ) . '</span><a href="' . esc_url( get_permalink( $e['id'] ) ) . '">Detail a do kalendáře</a></div>';
