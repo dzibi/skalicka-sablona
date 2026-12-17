@@ -1,5 +1,5 @@
 {
-  "version": "1.13.11",
-  "zip": "dist/skalicka-sablona-1.13.11.zip",
-  "notes": "Čitelnost pro roboty: mezery mezi prvky v menu Rezervovat, hlídání a datumových štítcích"
+  "version": "1.13.12",
+  "zip": "dist/skalicka-sablona-1.13.12.zip",
+  "notes": "Vánoční otevírací doba: karta na úvodní stránce (24. 12. 9–13, 31. 12. 9–15)"
 }
