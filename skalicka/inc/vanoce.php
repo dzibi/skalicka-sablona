@@ -174,6 +174,51 @@ function skalicka_xmas_svg( $name ) {
 				. '<path d="M50 4 L53.4 11.6 L61.6 12.2 L55.4 17.4 L57.4 25.4 L50 21 L42.6 25.4 L44.6 17.4 L38.4 12.2 L46.6 11.6 Z" fill="#FECC06" ' . $o . '/>'
 				. '<g class="sk-xc-svetla"><circle cx="42" cy="50" r="4.6" fill="#C8361F" stroke="#3C3231" stroke-width="2"/><circle cx="60" cy="72" r="4.6" fill="#FECC06" stroke="#3C3231" stroke-width="2"/><circle cx="36" cy="84" r="4.6" fill="#fff" stroke="#3C3231" stroke-width="2"/><circle cx="66" cy="98" r="4.6" fill="#C8361F" stroke="#3C3231" stroke-width="2"/><circle cx="50" cy="60" r="4.6" fill="#fff" stroke="#3C3231" stroke-width="2"/><circle cx="24" cy="102" r="4.6" fill="#FECC06" stroke="#3C3231" stroke-width="2"/></g>'
 				. '</svg>';
+		case 'kapr':
+			return '<svg class="sk-xm" viewBox="0 0 100 80" aria-hidden="true">'
+				. '<path d="M74 42 L97 24 L90 42 L97 60 Z" fill="#C8821F" ' . $o . '/>'
+				. '<path d="M42 24 Q54 6 68 26 Z" fill="#C8821F" ' . $o . '/>'
+				. '<ellipse cx="46" cy="42" rx="33" ry="21" fill="#E0B25A" ' . $o . '/>'
+				. '<path d="M35 25 Q43 42 35 59" fill="none" ' . $o . '/>'
+				. '<circle cx="24" cy="37" r="5" fill="#fff" ' . $o . '/><circle cx="23" cy="37" r="2" fill="#3C3231"/>'
+				. '<path d="M13 46 q4 3 8 0" fill="none" ' . $o . '/>'
+				. '<path d="M48 36 q4 4 8 0 M58 44 q4 4 8 0 M46 48 q4 4 8 0" fill="none" stroke="#3C3231" stroke-width="2.4" stroke-linecap="round"/>'
+				. '</svg>';
+		case 'rizek':
+			return '<svg class="sk-xm" viewBox="0 0 100 80" aria-hidden="true">'
+				. '<path d="M10 44 C5 28 24 14 44 17 C62 12 86 21 88 40 C92 58 72 70 50 67 C30 74 13 62 10 44 Z" fill="#E3A857" ' . $o . '/>'
+				. '<g fill="#B8741F"><circle cx="30" cy="34" r="2.4"/><circle cx="46" cy="28" r="2.4"/><circle cx="60" cy="38" r="2.4"/><circle cx="38" cy="48" r="2.4"/><circle cx="54" cy="55" r="2.4"/><circle cx="24" cy="50" r="2.4"/></g>'
+				. '<circle cx="78" cy="55" r="15" fill="#FECC06" ' . $o . '/><circle cx="78" cy="55" r="10" fill="#FFF1B8"/>'
+				. '<path d="M78 45 V65 M68 55 H88 M71 48 L85 62 M85 48 L71 62" stroke="#FECC06" stroke-width="2" stroke-linecap="round"/>'
+				. '</svg>';
+		case 'salat':
+			return '<svg class="sk-xm" viewBox="0 0 100 80" aria-hidden="true">'
+				. '<path d="M16 42 C20 22 34 16 50 17 C66 16 80 22 84 42 Z" fill="#FFF1B8" ' . $o . '/>'
+				. '<g stroke="#3C3231" stroke-width="2"><circle cx="34" cy="30" r="3.6" fill="#F28C28"/><circle cx="48" cy="26" r="3.6" fill="#2E8B57"/><circle cx="62" cy="30" r="3.6" fill="#F28C28"/><circle cx="42" cy="36" r="3.6" fill="#2E8B57"/><circle cx="56" cy="36" r="3.6" fill="#C8361F"/></g>'
+				. '<path d="M50 17 Q46 6 54 4 Q58 12 50 17 Z" fill="#2E8B57" ' . $o . '/>'
+				. '<path d="M12 42 H88 C88 64 70 76 50 76 C30 76 12 64 12 42 Z" fill="#fff" ' . $o . '/>'
+				. '<rect x="10" y="38" width="80" height="9" rx="4.5" fill="#C8361F" ' . $o . '/>'
+				. '</svg>';
+		case 'ohnostroj':
+			$bursts = array( array( 30, 54, 21, '#C8361F' ), array( 72, 32, 26, '#FECC06' ), array( 112, 56, 20, '#2E8B57' ) );
+			$g_out  = '';
+			$g_in   = '';
+			foreach ( $bursts as $b ) {
+				for ( $k = 0; $k < 8; $k++ ) {
+					$a   = deg2rad( $k * 45 );
+					$x1  = round( $b[0] + cos( $a ) * $b[2] * 0.35, 1 );
+					$y1  = round( $b[1] + sin( $a ) * $b[2] * 0.35, 1 );
+					$x2  = round( $b[0] + cos( $a ) * $b[2], 1 );
+					$y2  = round( $b[1] + sin( $a ) * $b[2], 1 );
+					$g_out .= '<path d="M' . $x1 . ' ' . $y1 . 'L' . $x2 . ' ' . $y2 . '"/>';
+					$g_in  .= '<path d="M' . $x1 . ' ' . $y1 . 'L' . $x2 . ' ' . $y2 . '" stroke="' . $b[3] . '"/>';
+				}
+			}
+			return '<svg class="sk-xm sk-xm--wide" viewBox="0 0 142 90" aria-hidden="true">'
+				. '<g fill="none" stroke="#3C3231" stroke-width="8" stroke-linecap="round">' . $g_out . '</g>'
+				. '<g fill="none" stroke-width="3.6" stroke-linecap="round">' . $g_in . '</g>'
+				. '<g fill="#FECC06" ' . $o . '><path d="M14 16 L16 21 L21 22 L17 25.5 L18 31 L14 28 L10 31 L11 25.5 L7 22 L12 21 Z"/><path d="M126 18 L128 22 L132 23 L129 26 L130 30 L126 28 L122 30 L123 26 L120 23 L124 22 Z"/></g>'
+				. '</svg>';
 		case 'pernicek':
 			return '<svg class="sk-xc sk-xc-pernicek" viewBox="0 0 72 92" aria-hidden="true">'
 				. '<path d="M36 32 C22 32 16 37 8 39 C3 43 7 51 15 49 L23 47 C23 59 19 67 15 77 C13 84 21 86 27 82 L36 72 L45 82 C51 86 59 84 57 77 C53 67 49 59 49 47 L57 49 C65 51 69 43 64 39 C56 37 50 32 36 32 Z" fill="#C98A4B" ' . $o . '/>'
@@ -249,18 +294,20 @@ function skalicka_xmas_hours_html() {
 	$items = array();
 	if ( $today <= '2026-12-24' ) {
 		$items[] = array(
-			'date'  => 'Štědrý den · 24. 12.',
+			'date'  => '24. 12.',
 			'time'  => '9:00–13:00',
-			'title' => 'Na Štědrý den pošlete děti s tatínkem k nám',
-			'text'  => 'Doma se peče, balí a chystá večeře. Pošlete k nám děti s tatínkem. Děti se vyřádí, tatínek si dá kafe a vy budete mít doma klid. Máme otevřeno 9:00–13:00, tak se stihne i oběd před Ježíškem.',
+			'title' => 'Štědrý den: potřebujete mít doma chvilku času před velkým večerem?',
+			'text'  => 'Na Štědrý den máme otevřeno do jedné. Pokud ještě něco chystáte, pošlete děti k nám, klidně i s tatínkem, dědečkem nebo babičkou. Ať se vyběhají, vy dobalíte dárky a k obědu se vrátí hladoví.',
+			'art'   => array( 'stromek', 'kapr', 'rizek', 'salat' ),
 		);
 	}
 	if ( $today <= '2026-12-31' ) {
 		$items[] = array(
-			'date'  => 'Silvestr · 31. 12.',
+			'date'  => '31. 12.',
 			'time'  => '9:00–15:00',
-			'title' => 'Poslední den roku strávíme s vámi',
-			'text'  => 'Rádi přivítáme poslední návštěvníky letošního roku. Vyřádit se před silvestrovským večerem, rozloučit se s rokem 2026 a přivítat ten nový. Máme otevřeno 9:00–15:00, pak vám zbyde čas na přípravu oslavy.',
+			'title' => 'Silvestr: otevřeno do tří',
+			'text'  => 'Poslední den v roce máme otevřeno do 15:00. Přijďte se s námi rozloučit s rokem 2026. Děti se vyběhají a večer budou unavené. Děkujeme, že jste s námi byli, a v novém roce se zase těšíme.',
+			'art'   => array( 'ohnostroj' ),
 		);
 	}
 	if ( ! $items ) {
@@ -273,6 +320,9 @@ function skalicka_xmas_hours_html() {
 		<div class="sk-xh-grid">
 			<?php foreach ( $items as $it ) : ?>
 				<div class="sk-xh-card">
+					<div class="sk-xh-art" aria-hidden="true">
+						<?php foreach ( $it['art'] as $sk_art ) { echo skalicka_xmas_svg( $sk_art ); } // phpcs:ignore WordPress.Security.EscapeOutput ?>
+					</div>
 					<p class="sk-xh-date"><?php echo esc_html( $it['date'] ); ?></p>
 					<p class="sk-xh-time"><?php echo esc_html( $it['time'] ); ?></p>
 					<h3><?php echo esc_html( $it['title'] ); ?></h3>

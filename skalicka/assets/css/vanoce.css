@@ -174,3 +174,8 @@ body.sk-xmas{--xm-green:#1E6B46;--xm-green-d:#14452F;--xm-red:#C0301F;--xm-gold:
 .sk-xh-time{font-weight:800;font-size:2rem;line-height:1.15;color:var(--xm-red);margin:2px 0 10px!important}
 .sk-xh-card h3{margin:0 0 8px;font-size:1.25rem;line-height:1.25}
 .sk-xh-closed{max-width:640px;margin:20px auto 0!important;font-weight:800;color:var(--sk-choco)}
+.sk-xh-art{display:flex;justify-content:center;align-items:flex-end;gap:10px;height:62px;margin:0 0 10px}
+.sk-xh-art svg{height:100%;width:auto;display:block}
+.sk-xh-art .sk-xm{height:48px}
+.sk-xh-art .sk-xm--wide{height:62px}
+.sk-xh-art .sk-xc-stromek{height:62px}
