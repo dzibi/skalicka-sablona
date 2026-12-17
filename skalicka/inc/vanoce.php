@@ -237,6 +237,55 @@ function skalicka_xmas_candles( $n, $cls = 'sk-candles' ) {
 	return $out . '</svg>';
 }
 
+/**
+ * Karta „Vánoční otevírací doba“ na úvodní stránce: zkrácené dny 24. 12. a 31. 12.
+ * Každý blok zmizí po svém dni, celá karta po 31. 12.
+ */
+function skalicka_xmas_hours_html() {
+	if ( 'off' === skalicka_xmas_mode() ) {
+		return '';
+	}
+	$today = wp_date( 'Y-m-d' );
+	$items = array();
+	if ( $today <= '2026-12-24' ) {
+		$items[] = array(
+			'date'  => 'Štědrý den · 24. 12.',
+			'time'  => '9:00–13:00',
+			'title' => 'Na Štědrý den pošlete děti s tatínkem k nám',
+			'text'  => 'Doma se peče, balí a chystá večeře. Pošlete k nám děti s tatínkem. Děti se vyřádí, tatínek si dá kafe a vy budete mít doma klid. Máme otevřeno 9:00–13:00, tak se stihne i oběd před Ježíškem.',
+		);
+	}
+	if ( $today <= '2026-12-31' ) {
+		$items[] = array(
+			'date'  => 'Silvestr · 31. 12.',
+			'time'  => '9:00–15:00',
+			'title' => 'Poslední den roku strávíme s vámi',
+			'text'  => 'Rádi přivítáme poslední návštěvníky letošního roku. Vyřádit se před silvestrovským večerem, rozloučit se s rokem 2026 a přivítat ten nový. Máme otevřeno 9:00–15:00, pak vám zbyde čas na přípravu oslavy.',
+		);
+	}
+	if ( ! $items ) {
+		return '';
+	}
+	ob_start();
+	?>
+	<section class="sk-xh" id="vanocni-doba" aria-labelledby="sk-xh-h">
+		<h2 id="sk-xh-h">Vánoční otevírací doba</h2>
+		<div class="sk-xh-grid">
+			<?php foreach ( $items as $it ) : ?>
+				<div class="sk-xh-card">
+					<p class="sk-xh-date"><?php echo esc_html( $it['date'] ); ?></p>
+					<p class="sk-xh-time"><?php echo esc_html( $it['time'] ); ?></p>
+					<h3><?php echo esc_html( $it['title'] ); ?></h3>
+					<p><?php echo esc_html( $it['text'] ); ?></p>
+				</div>
+			<?php endforeach; ?>
+		</div>
+		<p class="sk-xh-closed">Zavřeno máme 25.–27. 12. a 1. 1. Vidíme se 28. 12.</p>
+	</section>
+	<?php
+	return (string) ob_get_clean();
+}
+
 function skalicka_xmas_advent_html() {
 	if ( 'off' === skalicka_xmas_mode() ) {
 		return '';

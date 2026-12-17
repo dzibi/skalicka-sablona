@@ -162,3 +162,15 @@ body.sk-xmas{--xm-green:#1E6B46;--xm-green-d:#14452F;--xm-red:#C0301F;--xm-gold:
 .sk-front>.wp-block-group.sk-advent>.sk-advent-jez{margin:0 auto -6px;max-width:clamp(64px,13vw,96px)}
 .sk-deco-jezisek{position:absolute;left:24%;bottom:46px;width:clamp(44px,8vw,72px);animation:sk-float 3.6s ease-in-out infinite;animation-delay:-1.2s}
 @media (prefers-reduced-motion:reduce){.sk-advent-jez,.sk-deco-jezisek{animation:none!important}}
+
+/* ---------- Karta Vánoční otevírací doba (24. 12., 31. 12.) ---------- */
+.sk-front>.sk-xh{padding:44px 20px 40px;text-align:center;background:#FFF3C4}
+.sk-xh h2{margin:0 0 22px;color:var(--xm-red)}
+.sk-xh-grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:880px;margin:0 auto}
+@media (min-width:760px){.sk-xh-grid{grid-template-columns:1fr 1fr}}
+.sk-xh-card{background:#fff;border:3px solid var(--sk-choco);border-radius:24px;padding:22px 20px;text-align:center}
+.sk-xh-card p{margin:0}
+.sk-xh-date{font-weight:800;color:var(--xm-green)}
+.sk-xh-time{font-weight:800;font-size:2rem;line-height:1.15;color:var(--xm-red);margin:2px 0 10px!important}
+.sk-xh-card h3{margin:0 0 8px;font-size:1.25rem;line-height:1.25}
+.sk-xh-closed{max-width:640px;margin:20px auto 0!important;font-weight:800;color:var(--sk-choco)}
