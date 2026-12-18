@@ -34,7 +34,7 @@ body.sk-xmas{--xm-green:#1E6B46;--xm-green-d:#14452F;--xm-red:#C0301F;--xm-gold:
 @keyframes sk-blink{0%,100%{opacity:1}50%{opacity:.3}}
 
 /* ---------- Sníh a konfety ---------- */
-.sk-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+.sk-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 .sk-konfety{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200}
 
 /* ---------- Adventní kalendář ---------- */
@@ -164,7 +164,7 @@ body.sk-xmas{--xm-green:#1E6B46;--xm-green-d:#14452F;--xm-red:#C0301F;--xm-gold:
 @media (prefers-reduced-motion:reduce){.sk-advent-jez,.sk-deco-jezisek{animation:none!important}}
 
 /* ---------- Karta Vánoční otevírací doba (24. 12., 31. 12.) ---------- */
-.sk-front>.sk-xh{padding:44px 20px 40px;text-align:center;background:#FFF3C4}
+.sk-front>.sk-xh{padding:44px 20px 120px;text-align:center;background:#FFF3C4}
 .sk-xh h2{margin:0 0 22px;color:var(--xm-red)}
 .sk-xh-grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:880px;margin:0 auto}
 @media (min-width:760px){.sk-xh-grid{grid-template-columns:1fr 1fr}}
