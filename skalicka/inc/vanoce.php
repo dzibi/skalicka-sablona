@@ -330,7 +330,7 @@ function skalicka_xmas_hours_html() {
 				</div>
 			<?php endforeach; ?>
 		</div>
-		<p class="sk-xh-closed">Zavřeno máme 25.–27. 12. a 1. 1. Vidíme se 28. 12.</p>
+		<p class="sk-xh-closed">Zavřeno máme 25.–27. 12. a 1. 1. Uvidíme se 28. 12.</p>
 	</section>
 	<?php
 	return (string) ob_get_clean();
