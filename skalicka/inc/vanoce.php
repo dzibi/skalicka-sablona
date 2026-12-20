@@ -14,6 +14,21 @@ const SKALICKA_XMAS_UNTIL = '2027-01-06';
 const SKALICKA_XMAS_TEST_FROM  = '2026-12-02 10:30:00'; // jednorázové 12min veřejné okno pro zkoušku na mobilu
 const SKALICKA_XMAS_TEST_UNTIL = '2026-12-02 10:42:00';
 const SKALICKA_XMAS_FROM  = '2026-12-02 19:00:00'; // režim „auto“: veřejně od tohoto času (Praha)
+const SKALICKA_SILVESTR_FROM  = '2026-12-30 00:00:00'; // silvestrovský režim: veřejně od tohoto času (Praha)
+const SKALICKA_SILVESTR_UNTIL = '2027-01-01 00:00:00'; // a do půlnoci na Silvestra
+const SKALICKA_SILVESTR_MIDNIGHT = '2027-01-01T00:00:00+01:00'; // odpočet v liště
+
+/** Silvestrovské prvky: '' | 'preview' (jen správce, ?silvestr_nahled=1) | 'on' (veřejně 30. 12. až do půlnoci). */
+function skalicka_silvestr_mode() {
+	$now = wp_date( 'Y-m-d H:i:s' );
+	if ( $now >= SKALICKA_SILVESTR_FROM && $now < SKALICKA_SILVESTR_UNTIL ) {
+		return 'on';
+	}
+	if ( current_user_can( 'manage_options' ) && isset( $_GET['silvestr_nahled'] ) && '1' === $_GET['silvestr_nahled'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return 'preview';
+	}
+	return '';
+}
 
 /** off | preview (vidí jen správce) | on (vidí všichni) */
 function skalicka_xmas_mode() {
@@ -33,6 +48,13 @@ add_filter( 'body_class', function ( $c ) {
 		$c[] = 'sk-xmas';
 		if ( 'preview' === $m ) {
 			$c[] = 'sk-xmas-preview';
+		}
+	}
+	$sv = skalicka_silvestr_mode();
+	if ( '' !== $sv ) {
+		$c[] = 'sk-silvestr';
+		if ( 'preview' === $sv ) {
+			$c[] = 'sk-silvestr-preview';
 		}
 	}
 	return $c;
@@ -93,7 +115,7 @@ function skalicka_xmas_doors() {
 }
 
 add_action( 'wp_enqueue_scripts', function () {
-	if ( 'off' === skalicka_xmas_mode() ) {
+	if ( 'off' === skalicka_xmas_mode() && '' === skalicka_silvestr_mode() ) {
 		return;
 	}
 	wp_enqueue_style( 'skalicka-vanoce', get_template_directory_uri() . '/assets/css/vanoce.css', array( 'skalicka' ), SKALICKA_VERSION );
@@ -103,21 +125,30 @@ add_action( 'wp_enqueue_scripts', function () {
 		'preview' => 'preview' === skalicka_xmas_mode(),
 		'doors'   => skalicka_xmas_doors(),
 		'until'   => SKALICKA_XMAS_UNTIL,
+		'silvestr' => '' !== skalicka_silvestr_mode(),
+		'midnight' => SKALICKA_SILVESTR_MIDNIGHT,
 	) ) . ';', 'before' );
 } );
 
 /* Lišta s otevírací dobou + světýlka nad hlavičkou. */
 add_action( 'wp_body_open', function () {
-	if ( 'off' === skalicka_xmas_mode() || is_admin() ) {
+	$sv = skalicka_silvestr_mode();
+	if ( ( 'off' === skalicka_xmas_mode() && '' === $sv ) || is_admin() ) {
 		return;
 	}
 	$text = trim( (string) skalicka_opt( 'xmas_banner' ) );
+	if ( '' !== $sv ) {
+		$text = 'Silvestr: otevřeno 9–15, přejeme šťastný nový rok';
+	}
 	if ( '' !== $text ) :
 		?>
 		<div class="sk-xbar" id="sk-xbar" data-hide-after="2027-01-02">
 			<div class="sk-wrap">
 				<span class="sk-xbar-star" aria-hidden="true">✦</span>
 				<span><?php echo esc_html( $text ); ?></span>
+				<?php if ( '' !== $sv ) : ?>
+					<span class="sk-xbar-odpocet" id="sk-odpocet" aria-live="off">Do půlnoci zbývá <b id="sk-odpocet-cas">--:--:--</b></span>
+				<?php endif; ?>
 				<a href="<?php echo esc_url( skalicka_calendar_url() ); ?>">Kalendář</a>
 			</div>
 		</div>

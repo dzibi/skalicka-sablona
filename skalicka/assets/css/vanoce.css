@@ -179,3 +179,12 @@ body.sk-xmas{--xm-green:#1E6B46;--xm-green-d:#14452F;--xm-red:#C0301F;--xm-gold:
 .sk-xh-art .sk-xm{height:48px}
 .sk-xh-art .sk-xm--wide{height:62px}
 .sk-xh-art .sk-xc-stromek{height:62px}
+
+/* ---------- Silvestr (30. 12. až půlnoc 31. 12.; náhled jen pro správce) ---------- */
+.sk-silvestr .sk-xbar{background:#14213D;color:var(--xm-gold)}
+.sk-silvestr .sk-xbar a{color:var(--xm-gold);text-decoration-color:#fff}
+.sk-silvestr .sk-xbar a:hover{color:#fff}
+.sk-silvestr .sk-xbar-star{color:#fff}
+.sk-xbar-odpocet{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#14213D;border-radius:999px;padding:2px 12px;font-variant-numeric:tabular-nums}
+.sk-xbar-odpocet b{font-weight:800;letter-spacing:.5px}
+.sk-silvestr-preview .sk-xbar::after{content:"NÁHLED";margin-left:8px;font-size:10px;letter-spacing:1px;background:#fff;color:#14213D;border-radius:4px;padding:1px 5px}

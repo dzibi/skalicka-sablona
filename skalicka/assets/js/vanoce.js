@@ -38,6 +38,22 @@
 		bar.hidden = !!(after && today >= after && !cfg.preview);
 	}
 
+	/* ---------- Silvestr: odpočet do půlnoci v liště ---------- */
+	function silvestrCountdown() {
+		var out = $('sk-odpocet-cas');
+		if (!out || !cfg.midnight) { return; }
+		var end = Date.parse(cfg.midnight);
+		function tick() {
+			var ms = end - Date.now();
+			if (ms <= 0) { out.textContent = '0:00:00 – šťastný nový rok!'; clearInterval(t); return; }
+			var s = Math.floor(ms / 1000);
+			var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+			out.textContent = h + ':' + pad(m) + ':' + pad(sec);
+		}
+		var t = setInterval(tick, 1000);
+		tick();
+	}
+
 	/* ---------- Adventní kalendář ---------- */
 	var grid = $('sk-advent-grid');
 	var dlg = $('sk-door-dlg');
@@ -251,7 +267,7 @@
 				g.drawImage(sp, -sz / 2, -sz / 2, sz, sz);
 				g.restore();
 			}
-			g.fillStyle = 'rgba(255,255,255,.92)';
+			g.fillStyle = cfg.silvestr ? 'rgba(254,204,6,.95)' : 'rgba(255,255,255,.92)';
 			g.strokeStyle = 'rgba(30,70,55,.18)';
 			g.lineWidth = 1;
 			for (i = 0; i < dots.length; i++) {
@@ -298,5 +314,6 @@
 	updateBar();
 	updateDoors();
 	previewBox();
+	silvestrCountdown();
 	snow();
 })();
